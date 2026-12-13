@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-13",
+  "RUNNER_READY": false,
+  "GITHUB_JOB_VERIFIED": false,
+  "PI_SSH_VERIFIED": "CHUA_XAC_MINH_TU_RUNNER",
+  "WINDOWS_INDEPENDENT": "CHUA_XAC_MINH_DAU_CUOI",
+  "windows_pi_prior": "VERIFIED",
+  "xeon_loopback_listener": true,
+  "repo_public": true,
+  "protected_main": false,
+  "effective_rules": 0,
+  "environments": 0,
+  "registered_repo_runners": 0,
+  "actions_enabled": true,
+  "offline": {
+    "passed": 5,
+    "exit": 0,
+    "ssh": "mock",
+    "vm_isolation_verified": false
+  },
+  "live_status_jobs": 0,
+  "production_changes": false,
+  "decision": "DO_NOT_DEPLOY"
+}

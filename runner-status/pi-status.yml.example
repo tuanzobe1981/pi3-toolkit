@@ -1,0 +1,25 @@
+name: Pi status (private sandbox only)
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: pi3-status
+  cancel-in-progress: false
+jobs:
+  status:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'REPLACE_PRIVATE_ORG/REPLACE_PRIVATE_REPO' &&
+      github.event.repository.private == true &&
+      github.ref == 'refs/heads/main' &&
+      github.ref_protected == true &&
+      github.run_attempt == 1
+    environment: pi3-read-approved
+    runs-on:
+      group: pi3-status-only
+      labels: pi3-ephemeral
+    timeout-minutes: 2
+    steps:
+      - name: Read health through the isolated guest adapter
+        shell: bash
+        run: /usr/local/bin/request-pi3-status
