@@ -1,0 +1,5 @@
+2026-12-13 UTC+7 | Pi3 09.1-R4
+49094352816 | runner exit 127 | sdkmanager không có trong PATH. Chuyển sang ANDROID_HOME và chỉ tìm sdkmanager khi thiếu SDK.
+49094465041 | exit 1 | 2 lỗi test_video khi lưu kho camera (503), 2 lỗi import album/desk thiếu numpy, 1 lỗi tích hợp thiếu /usr/bin/rclone. Bổ sung cryptography cho AESGCM, numpy và rclone. Lỗi camera gốc bị bắt và trả 503, không có traceback nội bộ để khẳng định nguyên nhân duy nhất.
+49094714859 | 4 job success | 58 nhóm đạt. Không còn lỗi trên các nhóm được chạy. Cảnh báo Java source/target 8 và API cũ. GitHub cảnh báo các action v4 dùng runtime Node cũ và được chuyển sang Node 24.
+Cần đối chiếu trên điện thoại thật vùng tiêu đề rộng 320 px. Không chỉnh CSS. Chưa tái tạo chữ ký hoặc bản nhị phân giống từng byte. Xem REPORT.md.

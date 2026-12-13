@@ -1,0 +1,566 @@
+{
+  "release": "09.1-R4",
+  "source_zip_sha256": "144be648e43561fba3c6213987d3f33f47696a8f2b30b9075765038090f41085",
+  "runner": "GitHub Actions Ubuntu 24.04",
+  "run_id": 49094714859,
+  "hardware": false,
+  "ssh_live": false,
+  "phone_pixel_comparison": [
+    {
+      "file": "phone/Android-ai-390.png",
+      "size": [
+        390,
+        844
+      ],
+      "different_pixels_pct": 13.187
+    },
+    {
+      "file": "phone/Android-apps-320.png",
+      "size": [
+        320,
+        640
+      ],
+      "different_pixels_pct": 79.209
+    },
+    {
+      "file": "phone/Android-apps-390.png",
+      "size": [
+        390,
+        844
+      ],
+      "different_pixels_pct": 5.084
+    },
+    {
+      "file": "phone/Android-apps-844.png",
+      "size": [
+        844,
+        390
+      ],
+      "different_pixels_pct": 5.934
+    },
+    {
+      "file": "phone/Android-camera-844.png",
+      "size": [
+        844,
+        390
+      ],
+      "different_pixels_pct": 5.59
+    },
+    {
+      "file": "phone/Android-devices-320.png",
+      "size": [
+        320,
+        640
+      ],
+      "different_pixels_pct": 73.629
+    },
+    {
+      "file": "phone/Android-devices-390.png",
+      "size": [
+        390,
+        844
+      ],
+      "different_pixels_pct": 4.168
+    },
+    {
+      "file": "phone/Android-devices-844.png",
+      "size": [
+        844,
+        390
+      ],
+      "different_pixels_pct": 4.963
+    },
+    {
+      "file": "phone/Android-extras-320.png",
+      "size": [
+        320,
+        640
+      ],
+      "different_pixels_pct": 73.631
+    },
+    {
+      "file": "phone/Android-extras-390.png",
+      "size": [
+        390,
+        844
+      ],
+      "different_pixels_pct": 4.108
+    },
+    {
+      "file": "phone/Android-extras-844.png",
+      "size": [
+        844,
+        390
+      ],
+      "different_pixels_pct": 4.968
+    },
+    {
+      "file": "phone/Android-files-390.png",
+      "size": [
+        390,
+        844
+      ],
+      "different_pixels_pct": 5.07
+    },
+    {
+      "file": "phone/Android-home-390.png",
+      "size": [
+        390,
+        844
+      ],
+      "different_pixels_pct": 7.762
+    },
+    {
+      "file": "phone/Android-network-390.png",
+      "size": [
+        390,
+        844
+      ],
+      "different_pixels_pct": 9.693
+    },
+    {
+      "file": "phone/Android-screen-320.png",
+      "size": [
+        320,
+        640
+      ],
+      "different_pixels_pct": 1.579
+    },
+    {
+      "file": "phone/Android-screen-390.png",
+      "size": [
+        390,
+        844
+      ],
+      "different_pixels_pct": 1.102
+    },
+    {
+      "file": "phone/Android-screen-844.png",
+      "size": [
+        844,
+        390
+      ],
+      "different_pixels_pct": 0.85
+    },
+    {
+      "file": "phone/Android-tools-390.png",
+      "size": [
+        390,
+        844
+      ],
+      "different_pixels_pct": 17.903
+    },
+    {
+      "file": "phone/Web-Android-390.png",
+      "size": [
+        390,
+        844
+      ],
+      "different_pixels_pct": 3.195
+    },
+    {
+      "file": "phone/Web-Android-844.png",
+      "size": [
+        844,
+        390
+      ],
+      "different_pixels_pct": 3.056
+    },
+    {
+      "file": "phone/Web-Android-recent.png",
+      "size": [
+        390,
+        844
+      ],
+      "different_pixels_pct": 7.845
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16668261640,
+      "name": "native-devices",
+      "digest": "sha256:40db98670aba112517a28486464a26e163be63891e3ad6de67498e4302e60b35",
+      "checks": [
+        {
+          "name": "ip-scanner",
+          "exit_code": 0,
+          "log": "ip-scanner.log"
+        },
+        {
+          "name": "linked",
+          "exit_code": 0,
+          "log": "linked.log"
+        },
+        {
+          "name": "direct-watch",
+          "exit_code": 0,
+          "log": "direct-watch.log"
+        },
+        {
+          "name": "pocket",
+          "exit_code": 0,
+          "log": "pocket.log"
+        },
+        {
+          "name": "cam-ip",
+          "exit_code": 0,
+          "log": "cam-ip.log"
+        },
+        {
+          "name": "hello",
+          "exit_code": 0,
+          "log": "hello.log"
+        },
+        {
+          "name": "light",
+          "exit_code": 0,
+          "log": "light.log"
+        },
+        {
+          "name": "boot",
+          "exit_code": 0,
+          "log": "boot.log"
+        }
+      ],
+      "url": "https://github.com/tuanzobe1981/pi3-toolkit/actions/runs/49094714859/artifacts/16668261640"
+    },
+    {
+      "id": 16667743851,
+      "name": "native-controls",
+      "digest": "sha256:8113d0732b075ccbcdadb2c919c930a196dab3cc1b345cc795759b3847883b32",
+      "checks": [
+        {
+          "name": "field",
+          "exit_code": 0,
+          "log": "field.log"
+        },
+        {
+          "name": "files",
+          "exit_code": 0,
+          "log": "files.log"
+        },
+        {
+          "name": "jack",
+          "exit_code": 0,
+          "log": "jack.log"
+        },
+        {
+          "name": "keyboard",
+          "exit_code": 0,
+          "log": "keyboard.log"
+        },
+        {
+          "name": "prefs",
+          "exit_code": 0,
+          "log": "prefs.log"
+        },
+        {
+          "name": "regions",
+          "exit_code": 0,
+          "log": "regions.log"
+        },
+        {
+          "name": "saved",
+          "exit_code": 0,
+          "log": "saved.log"
+        },
+        {
+          "name": "sleep",
+          "exit_code": 0,
+          "log": "sleep.log"
+        },
+        {
+          "name": "mouse",
+          "exit_code": 0,
+          "log": "mouse.log"
+        }
+      ],
+      "url": "https://github.com/tuanzobe1981/pi3-toolkit/actions/runs/49094714859/artifacts/16667743851"
+    },
+    {
+      "id": 16667414640,
+      "name": "r4-evidence",
+      "digest": "sha256:aff848a65c6b865ca317b6dd8a2c3b022499a5a616a86806718c9af60afa69cb",
+      "checks": [
+        {
+          "name": "syntax",
+          "exit_code": 0,
+          "log": "syntax.log"
+        },
+        {
+          "name": "api",
+          "exit_code": 0,
+          "log": "api.log",
+          "unittest_count": 153,
+          "skipped": 0
+        },
+        {
+          "name": "grant",
+          "exit_code": 0,
+          "log": "grant.log",
+          "unittest_count": 4,
+          "skipped": 0
+        },
+        {
+          "name": "field",
+          "exit_code": 0,
+          "log": "field.log",
+          "unittest_count": 104,
+          "skipped": 0
+        },
+        {
+          "name": "network",
+          "exit_code": 0,
+          "log": "network.log",
+          "unittest_count": 16,
+          "skipped": 0
+        },
+        {
+          "name": "ssh",
+          "exit_code": 0,
+          "log": "ssh.log",
+          "unittest_count": 6,
+          "skipped": 0
+        },
+        {
+          "name": "wifi",
+          "exit_code": 0,
+          "log": "wifi.log",
+          "unittest_count": 47,
+          "skipped": 0
+        },
+        {
+          "name": "ai-python",
+          "exit_code": 0,
+          "log": "ai-python.log",
+          "unittest_count": 62,
+          "skipped": 0
+        },
+        {
+          "name": "media-python",
+          "exit_code": 0,
+          "log": "media-python.log",
+          "unittest_count": 51,
+          "skipped": 0
+        },
+        {
+          "name": "apps-python",
+          "exit_code": 0,
+          "log": "apps-python.log",
+          "unittest_count": 32,
+          "skipped": 0
+        },
+        {
+          "name": "test_speaker",
+          "exit_code": 0,
+          "log": "test_speaker.log",
+          "unittest_count": 5,
+          "skipped": 0
+        },
+        {
+          "name": "test-inventory",
+          "exit_code": 0,
+          "log": "test-inventory.log",
+          "unittest_count": 15,
+          "skipped": 0
+        },
+        {
+          "name": "test-share-deps",
+          "exit_code": 0,
+          "log": "test-share-deps.log",
+          "unittest_count": 8,
+          "skipped": 0
+        },
+        {
+          "name": "test-add-084-context",
+          "exit_code": 0,
+          "log": "test-add-084-context.log",
+          "unittest_count": 8,
+          "skipped": 0
+        },
+        {
+          "name": "test-update-pi06",
+          "exit_code": 0,
+          "log": "test-update-pi06.log",
+          "unittest_count": 26,
+          "skipped": 0
+        },
+        {
+          "name": "test-update-pi07",
+          "exit_code": 0,
+          "log": "test-update-pi07.log",
+          "unittest_count": 17,
+          "skipped": 0
+        },
+        {
+          "name": "test-update-pi08",
+          "exit_code": 0,
+          "log": "test-update-pi08.log",
+          "unittest_count": 20,
+          "skipped": 0
+        },
+        {
+          "name": "drivers",
+          "exit_code": 0,
+          "log": "drivers.log",
+          "unittest_count": 10,
+          "skipped": 0
+        },
+        {
+          "name": "canon",
+          "exit_code": 0,
+          "log": "canon.log",
+          "unittest_count": 11,
+          "skipped": 0
+        },
+        {
+          "name": "embedded",
+          "exit_code": 0,
+          "log": "embedded.log"
+        },
+        {
+          "name": "usb-info",
+          "exit_code": 0,
+          "log": "usb-info.log"
+        },
+        {
+          "name": "usb-plug",
+          "exit_code": 0,
+          "log": "usb-plug.log"
+        },
+        {
+          "name": "usb-keys",
+          "exit_code": 0,
+          "log": "usb-keys.log"
+        },
+        {
+          "name": "java",
+          "exit_code": 0,
+          "log": "java.log"
+        },
+        {
+          "name": "peer",
+          "exit_code": 0,
+          "log": "peer.log"
+        },
+        {
+          "name": "phone",
+          "exit_code": 0,
+          "log": "phone.log"
+        },
+        {
+          "name": "parity",
+          "exit_code": 0,
+          "log": "parity.log"
+        },
+        {
+          "name": "connect",
+          "exit_code": 0,
+          "log": "connect.log"
+        },
+        {
+          "name": "apps",
+          "exit_code": 0,
+          "log": "apps.log"
+        },
+        {
+          "name": "arm",
+          "exit_code": 0,
+          "log": "arm.log"
+        },
+        {
+          "name": "android",
+          "exit_code": 0,
+          "log": "android.log"
+        },
+        {
+          "name": "removal",
+          "exit_code": 0,
+          "log": "removal.log"
+        }
+      ],
+      "url": "https://github.com/tuanzobe1981/pi3-toolkit/actions/runs/49094714859/artifacts/16667414640"
+    },
+    {
+      "id": 16667334706,
+      "name": "native-navigation",
+      "digest": "sha256:cd86373db8574ea5c203a0bdc2d1b70453154c7c076cd7397bd460e82eabb6c0",
+      "checks": [
+        {
+          "name": "ai",
+          "exit_code": 0,
+          "log": "ai.log"
+        },
+        {
+          "name": "context",
+          "exit_code": 0,
+          "log": "context.log"
+        },
+        {
+          "name": "fields",
+          "exit_code": 0,
+          "log": "fields.log"
+        },
+        {
+          "name": "overlay",
+          "exit_code": 0,
+          "log": "overlay.log"
+        },
+        {
+          "name": "nature",
+          "exit_code": 0,
+          "log": "nature.log"
+        },
+        {
+          "name": "press",
+          "exit_code": 0,
+          "log": "press.log"
+        },
+        {
+          "name": "qt",
+          "exit_code": 0,
+          "log": "qt.log"
+        },
+        {
+          "name": "landscape",
+          "exit_code": 0,
+          "log": "landscape.log"
+        },
+        {
+          "name": "splash",
+          "exit_code": 0,
+          "log": "splash.log"
+        }
+      ],
+      "url": "https://github.com/tuanzobe1981/pi3-toolkit/actions/runs/49094714859/artifacts/16667334706"
+    }
+  ],
+  "groups": 58,
+  "groups_failed": 0,
+  "unittest_cases": 595,
+  "skipped": 0,
+  "commit": "e08a64e3f31509ece57b48114a89410f16105f27",
+  "workflow": "success",
+  "tft": {
+    "width": 480,
+    "height": 320,
+    "matches": 91,
+    "differences": 0
+  },
+  "android": {
+    "version": "0.9.4",
+    "code": 904,
+    "signed": false,
+    "java_assertions": 118
+  },
+  "not_run": [
+    "live hardware",
+    "production deployment",
+    "release signing",
+    "test_ship.py",
+    "test_link.py",
+    "test_unweb.py",
+    "capt/test-mock.py",
+    "legacy test-all.sh wrapper"
+  ]
+}
