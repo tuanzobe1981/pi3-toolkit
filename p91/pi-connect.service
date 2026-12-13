@@ -1,0 +1,35 @@
+[Unit]
+Description=Pi Connect local control and file jobs
+After=local-fs.target NetworkManager.service pi3media.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/pi-connect/current
+ExecStart=/usr/bin/python3 -I -B /opt/pi-connect/current/server.py
+RuntimeDirectory=pi-connect
+RuntimeDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=18
+KillMode=control-group
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectHome=yes
+ProtectSystem=full
+RestrictSUIDSGID=yes
+PrivateTmp=yes
+LockPersonality=yes
+LimitCORE=0
+LimitNOFILE=384
+TasksMax=64
+MemoryHigh=146M
+MemoryMax=228M
+Environment=LC_ALL=C.UTF-8 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+
+[Install]
+WantedBy=multi-user.target

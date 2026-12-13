@@ -1,0 +1,16 @@
+test_archive_content (__main__.Canon.test_archive_content) ... ok
+test_busy_jobs (__main__.Canon.test_busy_jobs) ... ok
+test_catalog (__main__.Canon.test_catalog) ... ok
+test_family (__main__.Canon.test_family) ... ok
+test_no_replacement (__main__.Canon.test_no_replacement) ... ok
+test_pinned_machine (__main__.Canon.test_pinned_machine) ... ok
+test_plan_and_apply (__main__.Canon.test_plan_and_apply) ... ok
+test_reject_digest_change (__main__.Canon.test_reject_digest_change) ... ok
+test_reject_unavailable (__main__.Canon.test_reject_unavailable) ... ok
+test_simulated_installs (__main__.Canon.test_simulated_installs) ... ok
+test_suffix (__main__.Canon.test_suffix) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.067s
+
+OK

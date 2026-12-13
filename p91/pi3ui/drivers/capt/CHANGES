@@ -1,0 +1,14 @@
+Pi3 CAPT 0.1.4.1-1pi3, 2026-12-12
+Unofficial build based on https://github.com/mounaiban/captdriver
+Commit 62719249ac34633338be54bc74beddd0e7003d38, GPLv3.
+Source archive, patch, build instructions and license accompany this package.
+No endorsement by Canon or the upstream project. No warranty.
+
+CUPS 2.x filter renamed rastertopi3capt. Separate PPD folder. Correct the
+second PPD ShortNickName length and mark local edits. Restrict registration
+to the three device IDs represented by these two PPDs. Disable normal
+payload and raw ID debug output. Initialize CAPT job reply capacities.
+Use int lengths for CUPS side channel. Bound replies by payload length.
+Check status field lengths, invalid filters, raster dimensions and empty
+jobs. Terminate on empty reads. NUL-terminate the media field.
+All modifications and the packaging scripts are provided under GPLv3.

@@ -4,8 +4,6 @@ Repository for the Raspberry Pi 3B+ field toolkit (Trixie / armhf), Android Pi C
 
 Current deployed release: **09.1-R4** (per Codex deployment report, 2026-12-13).
 
-**Important:** This is only the initial repository setup. Full R4 source code still needs to be imported before Codex Cloud can build or test the application.
-
-Source package: https://drive.google.com/file/d/1dtedYsC3jSXtOyLYVRoXklECff9x_2tQ/view
+[Offline Linux checks](.github/workflows/r4.yml) run on pushes and pull requests. See [R4 documentation](README-R4.md) and [Cloud setup](PROJECT_CONTEXT.md). Run bash ci/check.sh from an unprivileged Linux checkout after installing workflow dependencies. The repository contains example site bindings only. Never run deployment commands from a CI runner.
 
 Do not commit API keys, SSH private keys, passwords, signing keystores, system backups or operational data.

@@ -1,0 +1,5 @@
+PI3UI-V08-AI
+PASS boot / tools / clock / network / camera / PC / printer / system monitor / jack controls / Wi-Fi QR, local keyboard, cancel / display / audio / speed confirmation, timeout and rollback / screen sleep / touch
+PASS ASan UBSan
+PASS AI overlay 23 application views, isolated touches, typewriter, suggestions, read, edit, approval, undo, cancellation, paging, rule gate, redaction, stale response and offline
+PASS ASan UBSan overlay

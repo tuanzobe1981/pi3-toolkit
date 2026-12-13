@@ -1,0 +1,31 @@
+[
+  {
+    "name": "pi3-capt-filter",
+    "version": "0.1.4.1-1pi3",
+    "path": "capt/pi3-capt-filter_0.1.4.1-1pi3_armhf.deb",
+    "sha256": "a36e384216f8541fcddf9109fd5f63aaadfb0deabc0138e4c5b84910448cb594",
+    "verify": {
+      "/usr/lib/cups/filter/rastertopi3capt": "f37150b60ac734b65021fec4967db4bd7e49a288b2a92ed35c4a0b54a60253ba",
+      "/usr/share/doc/pi3-capt-filter/AUTHORS": "eb7152a83730f8d9bdc25562b17409a5bc66a593636aee9858a39117235618f8",
+      "/usr/share/doc/pi3-capt-filter/CHANGES": "fe4637655d6892e8c2f64384f21e669c7e6e5ef9a1bf06ca0bd4912121e91403",
+      "/usr/share/doc/pi3-capt-filter/copyright": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "/usr/share/ppd/pi3-capt/CanonLBP-2900-3000.ppd": "b0300bbff2435f26a699d7fee922709e15149a365190e4f39b87e93741318dd7",
+      "/usr/share/ppd/pi3-capt/CanonLBP-3010-3018-3050.ppd": "9c935c85d341d686f36af051d21295d566c73ab869115e5cd23d97a8378b591d"
+    }
+  },
+  {
+    "name": "cups-backend-bjnp",
+    "version": "2.0.3-5",
+    "path": "bjnp/cups-backend-bjnp_2.0.3-5_armhf.deb",
+    "sha256": "9aea396eaabc4e94b8a563ed141632c3a0de526e8341ac219bfbf5f0fe65ec8b",
+    "verify": {
+      "/usr/lib/cups/backend/bjnp": "dc7372f74ad19acea0b9b67883104206f550969a9260187b2570ed08051e3459",
+      "/usr/share/doc/cups-backend-bjnp/NEWS.gz": "7176b13bbd62513839be8f02dc7e39447cbc27bc289e2de01290fded9141e15d",
+      "/usr/share/doc/cups-backend-bjnp/README": "c54f6a18330a45362c6d6b2c6c6b07dc8bbbf59e72ac9cf9fca66880e125db5b",
+      "/usr/share/doc/cups-backend-bjnp/README.Debian": "13cda692961cfb932f052541065dacb73d669a7241573abfac83553b1c717b89",
+      "/usr/share/doc/cups-backend-bjnp/changelog.Debian.gz": "421d8809c0925880ebcbeaa0d9f8ae26f3e444d3a0918d5c1170aca08461af61",
+      "/usr/share/doc/cups-backend-bjnp/changelog.gz": "b8705cc6f42888543ed99f3b1d836bdb5016668ad88bc85af831d595c3477203",
+      "/usr/share/doc/cups-backend-bjnp/copyright": "574439361d174fbd95861312d4780aa351defdf8bc2107698d07d8457951cc4f"
+    }
+  }
+]

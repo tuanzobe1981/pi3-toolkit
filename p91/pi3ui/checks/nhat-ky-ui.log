@@ -1,0 +1,57 @@
+PASS mock T6, F6, stale data, field navigation, LAN, Wi-Fi, printer selection, attendance ping and optional TCP, private IPv4 and explicit direct-cable, camera input and frame cleanup, PC reports, gallery and wallpaper, sleep/wake, offline isolation.
+PASS file UI: upload + return, snapshots, stale/malformed/unsafe data, pages, busy, copy, move, UTF-8 rename, Wi-Fi isolation, delete guard, timeout, no replay, navigation.
+PASS offline 3.5 mm jack controls, volume, mute, explicit tones, timeout, wake, return and diagnostic mode.
+PASS 33 key zones, 95 printable ASCII characters, UTF-8 scan and pages, manual SSID, 4 s reveal, WPA and open confirmation, erase, timeout, diagnostics and IPC errors (mock)
+PASS simulated 480x320 landscape, 153600 pixel targets, 4 corners, noise rejection, 33 key zones x 9 positions x 6 LCD rates, 1 MHz XPT2046 and navigation
+lcd requested_mhz=10 trial=1
+lcd requested_mhz=4 trial=0
+lcd requested_mhz=10 trial=1
+lcd requested_mhz=4 trial=0
+lcd requested_mhz=10 trial=1
+lcd requested_mhz=4 trial=0
+lcd requested_mhz=10 trial=1
+lcd requested_mhz=10 trial=0
+lcd requested_mhz=12 trial=1
+lcd requested_mhz=10 trial=0
+lcd requested_mhz=12 trial=1
+lcd requested_mhz=10 trial=0
+lcd requested_mhz=12 trial=1
+lcd requested_mhz=12 trial=0
+lcd requested_mhz=14 trial=1
+lcd requested_mhz=12 trial=0
+lcd requested_mhz=14 trial=1
+lcd requested_mhz=12 trial=0
+lcd requested_mhz=14 trial=1
+lcd requested_mhz=14 trial=0
+lcd requested_mhz=16 trial=1
+lcd requested_mhz=14 trial=0
+lcd requested_mhz=16 trial=1
+lcd requested_mhz=14 trial=0
+lcd requested_mhz=16 trial=1
+lcd requested_mhz=16 trial=0
+lcd requested_mhz=18 trial=1
+lcd requested_mhz=16 trial=0
+lcd requested_mhz=18 trial=1
+lcd requested_mhz=16 trial=0
+lcd requested_mhz=18 trial=1
+lcd requested_mhz=18 trial=0
+lcd requested_mhz=20 trial=1
+lcd requested_mhz=18 trial=0
+lcd requested_mhz=20 trial=1
+lcd requested_mhz=18 trial=0
+lcd requested_mhz=20 trial=1
+lcd requested_mhz=20 trial=0
+lcd requested_mhz=10 trial=0
+lcd requested_mhz=10 trial=0
+PASS Pi31 compatibility, unchanged preferences during trial, all clocks, rollback/cancel/save/restart, sliders, idle and AP.
+boot, 25 ms x 200, 200 changes, old 171040 B, new 144880 B, 15.3% less, 2.2 windows/change, 13.2 writes/change
+home, 1000 ms x 45, 45 changes, old 1148646 B, new 643686 B, 44.0% less, 12.5 windows/change, 75.2 writes/change
+system, 1000 ms x 30, 30 changes, old 855465 B, new 380818 B, 55.5% less, 29.0 windows/change, 173.8 writes/change
+PASS all settings pages, recovery -> 10 MHz -> recovery simulated trial, sliders and navigation
+PASS LCD payload, RGB666 decoding, 180 deg, bounded dirty windows, sparse/dense random frames, clock trials, full repaint
+OK saved Wi-Fi UI, mock transport, paging, toggles, consent, stale data, timeout and AP
+first home frame sent after 3750 ms
+PASS full event loop, 60 s virtual timeout, one blackout, no dark LCD updates, wake redraw before backlight, consumed first press, second press opens launcher.
+first home frame sent after 6026 ms
+PASS loop reached complete home frame after readiness (no blank frame)
+PASS legacy PWM request ignored, software brightness only, analog audio PWM reserved

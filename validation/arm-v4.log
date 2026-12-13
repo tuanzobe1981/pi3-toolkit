@@ -1,0 +1,12 @@
+pi-ui-gnu: ELF 32-bit LSB pie executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-armhf.so.3, BuildID[sha1]=08445e17e96ff65eb3574172c7252eac842d4385, for GNU/Linux 3.2.0, stripped
+  Machine:                           ARM
+  Flags:                             0x5000400, Version5 EABI, hard-float ABI
+ 0x00000001 (NEEDED)                     Shared library: [libstdc++.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libgcc_s.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
+b88e55dc2e55779ff1d30fae30db434303da8d469f8360c3d7b6b710e9fb15d3  pi-ui-gnu
+PI3UI-V091-CONNECT
+PASS boot / tools / clock / network / camera / PC / printer / system monitor / jack controls / Wi-Fi QR, local keyboard, cancel / display / audio / speed confirmation, timeout and rollback / screen sleep / touch
+armfinal 91 frames, differences 0 []

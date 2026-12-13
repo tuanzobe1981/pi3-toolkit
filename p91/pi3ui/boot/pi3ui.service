@@ -1,0 +1,22 @@
+[Unit]
+Description=Pi 3 touchscreen interface
+DefaultDependencies=no
+After=local-fs.target systemd-modules-load.service
+Before=shutdown.target
+Conflicts=shutdown.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/default/pi3ui
+WorkingDirectory=/opt/pi3ui
+StateDirectory=pi3ui
+UMask=0077
+NoNewPrivileges=yes
+ExecStart=/opt/pi3ui/pi-ui $PI_UI_ARGS --boot-ready /run/pi3ui-boot-ready --state /var/lib/pi3ui/preferences
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=8s
+
+[Install]
+WantedBy=multi-user.target

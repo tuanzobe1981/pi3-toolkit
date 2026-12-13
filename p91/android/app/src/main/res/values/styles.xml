@@ -1,0 +1,10 @@
+<resources>
+    <style name="PiTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#051521</item>
+        <item name="android:colorAccent">#44F2DC</item>
+        <item name="android:statusBarColor">#051521</item>
+        <item name="android:navigationBarColor">#051521</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

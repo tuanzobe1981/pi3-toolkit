@@ -1,0 +1,45 @@
+PASS LBP2900 ok | filter status 0, simulated data frames 97
+PASS LBP3000 ok | filter status 0, simulated data frames 97
+PASS LBP3010/LBP3018/LBP3050 ok | filter status 0, simulated data frames 43
+PASS UNKNOWN unknown | filter status 1, simulated data frames 0
+PASS LBP2900 empty | filter status 1, simulated data frames 0
+PASS LBP2900 short | filter status 1, simulated data frames 0
+PASS LBP2900 malformed | filter status 1, simulated data frames 0
+
+Direct tests of upstream test-hiscoa on ARM via QEMU, 4760x141 monochrome images
+white, black, arithmetic pattern and pseudorandom, 4/4 round trips with 0 errors.
+Two identical cross builds produced matching package hashes.
+Debian package metadata check, control only, no maintainer scripts.
+Results from a local machine with synthetic devices and an emulated armhf ABI.
+No physical printer, CUPS USB backend, actual paper output or Pi deployment was tested.
+PPD validation in staged ownership with fakeroot and CUPS 2.4.10
+dist/usr/share/ppd/pi3-capt/CanonLBP-2900-3000.ppd: PASS
+        WARN    Size "SISG5" should be the Adobe standard name "169x239mm".
+        WARN    Size "SISE5" should be the Adobe standard name "115x220mm".
+        WARN    Size "SAC16K" should be the Adobe standard name "188x260mm".
+        WARN    Size "SAC32K" should be the Adobe standard name "130x184mm".
+        WARN    Size "A4Plus" should be the Adobe standard name "Folio".
+        WARN    Size "A5Extra" should be the Adobe standard name "173.57x235.66mm".
+        WARN    Size "Note" should be the Adobe standard name "Letter".
+        WARN    Size "PRC32KBig" should be the Adobe standard name "PRC32K".
+        WARN    Size "Quarto" should be the Adobe standard name "215.19x275.17mm".
+        WARN    Size "C6" should be the Adobe standard name "EnvC6".
+        WARN    Size "EnvC65" should be "4.5x9".
+        WARN    Size "EnvPRC3" should be the Adobe standard name "EnvISOB6".
+        WARN    Size "EnvPRC5" should be the Adobe standard name "EnvDL".
+        WARN    Size "EnvPRC6" should be the Adobe standard name "Env119.94x230.01mm".
+dist/usr/share/ppd/pi3-capt/CanonLBP-3010-3018-3050.ppd: PASS
+        WARN    Size "SISG5" should be the Adobe standard name "169x239mm".
+        WARN    Size "SISE5" should be the Adobe standard name "115x220mm".
+        WARN    Size "SAC16K" should be the Adobe standard name "188x260mm".
+        WARN    Size "SAC32K" should be the Adobe standard name "130x184mm".
+        WARN    Size "A4Plus" should be the Adobe standard name "Folio".
+        WARN    Size "A5Extra" should be the Adobe standard name "173.57x235.66mm".
+        WARN    Size "Note" should be the Adobe standard name "Letter".
+        WARN    Size "PRC32KBig" should be the Adobe standard name "PRC32K".
+        WARN    Size "Quarto" should be the Adobe standard name "215.19x275.17mm".
+        WARN    Size "C6" should be the Adobe standard name "EnvC6".
+        WARN    Size "EnvC65" should be "4.5x9".
+        WARN    Size "EnvPRC3" should be the Adobe standard name "EnvISOB6".
+        WARN    Size "EnvPRC5" should be the Adobe standard name "EnvDL".
+        WARN    Size "EnvPRC6" should be the Adobe standard name "Env119.94x230.01mm".

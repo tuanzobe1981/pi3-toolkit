@@ -1,0 +1,21 @@
+[Unit]
+Description=Pi 3 TFT backlight on GPIO12
+DefaultDependencies=no
+After=local-fs.target systemd-modules-load.service ai-system-display.service
+Before=shutdown.target
+Conflicts=ai-system-display.service shutdown.target
+PartOf=pi3ui.service
+StopWhenUnneeded=yes
+
+[Service]
+Type=exec
+User=admin
+Group=gpio
+RuntimeDirectory=pi3light
+RuntimeDirectoryMode=0700
+UMask=0077
+RestrictAddressFamilies=AF_UNIX
+ExecStart=/usr/bin/python3 -I -B /opt/pi3ui/field/backlight.py
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes

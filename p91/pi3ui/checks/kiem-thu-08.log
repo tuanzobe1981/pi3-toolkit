@@ -1,0 +1,126 @@
+Offline simulation. Messages about recovery refer to isolated test folders.
+(1) bin/pi-ui-native --self-test
+PI3UI-V08-AI
+PASS boot / tools / clock / network / camera / PC / printer / system monitor / jack controls / Wi-Fi QR, local keyboard, cancel / display / audio / speed confirmation, timeout and rollback / screen sleep / touch
+(2) bin/pi-ui-native --render /tmp/tmp.KYvNXB7jtD assets/wifi-demo.pbm
+(3) /usr/bin/python3 -I -B - /tmp/tmp.KYvNXB7jtD
+PASS 91 reference screens
+(4) /usr/bin/python3 -I -B tools/test_print_drivers.py
+Ran 10 tests in 0.009s
+OK
+(5) /usr/bin/python3 -I -B tools/test-canon-vn.py
+Ran 11 tests in 0.079s
+OK
+(6) /usr/bin/python3 -I -B tools/test-inventory.py
+Ran 15 tests in 0.029s
+OK
+(7) /usr/bin/python3 -I -B tools/test-update-pi08.py
+Ran 13 tests in 0.110s
+OK
+(8) /usr/bin/python3 -I -B tools/test-update-pi07.py
+Ran 13 tests in 0.084s
+OK
+(9) /usr/bin/python3 -I -B tools/test-update-pi06.py
+RESTORED V05 files and media. Voice service remains stopped and disabled.
+RESTORED V05 files and media. Voice service remains stopped and disabled.
+RESTORED V05 files and media. Voice service remains stopped and disabled.
+Ran 22 tests in 0.804s
+OK
+RESTORED V05 files and media. Voice service remains stopped and disabled.
+(10) /usr/bin/python3 -I -B tools/test_find_pi.py
+Ran 6 tests in 0.205s
+OK
+(11) /usr/bin/python3 -I -B tools/test_speaker.py
+Ran 5 tests in 0.107s
+OK
+(12) /usr/bin/python3 -B -m unittest discover -s field
+Ran 102 tests in 1.427s
+OK
+(13) /usr/bin/python3 -B -m unittest discover -s media
+Ran 51 tests in 0.497s
+OK
+(14) /usr/bin/python3 -B -m unittest discover -s wifi
+Ran 47 tests in 0.079s
+OK
+(15) /usr/bin/python3 -B -m unittest discover -s network
+Ran 16 tests in 0.003s
+OK
+(16) /usr/bin/python3 -B -m unittest discover -s ai
+Ran 59 tests in 0.333s
+OK
+(17) sh tools/test-ai.sh
+PASS AI native UI, 18 numeric contexts, GPT model selection, consent, offline mode, pagination, malformed state, permissions, timeout and isolated previews
+(18) sh tools/test-context.sh
+PASS 27 UI screens, numeric subviews and field states, editing, sensitive data exclusion and offline capture
+(19) sh tools/test-fields.sh
+PASS local AI readouts, privacy, numeric and text drafts, extension preservation, stale checks, apply and undo without IPC
+(20) sh tools/test-overlay.sh
+PASS AI overlay 23 application views, isolated touches, typewriter, suggestions, read, edit, approval, undo, cancellation, paging, rule gate, redaction, stale response and offline
+PASS C++ to AI Core round trips for all 23 eligible views with offline service
+(21) sh tools/test-nature.sh
+PASS 3 animated landscapes, 360 distinct frames in 9 cycles, gallery / fullscreen / home / persistence / sleep / invalid setting / write failure
+(22) sh tools/test-ip-scanner.sh
+PASS passive IP cache, CIDR, inventory, interface and routing filters, malformed data, pagination, selection, refresh, sleep, menu and 13 demo states
+(23) sh tools/test-press.sh
+PASS home-only sleep, 13 apps, menus, all subpages, Wi-Fi inactivity exit, touch reset, 30/60/120/300 seconds and always on
+PASS native press feedback, debouncing, 2 menus, home, gallery, IP, back, disabled audio, drag cancellation, wake, single activation and exact pixel recovery
+(24) sh tools/test-usb-plug.sh
+PASS stable USB identity, same port and devnum, rejects simultaneous devices, ambiguity and detach
+PASS Canon FF on 04a9 + model or IEEE CAPT, excludes scanners, cameras and ambiguous printers
+PASS boot suppression, class 07 + IPP, added, removed, replug, unknown, debounce, resample and simulation guards
+PASS USB disabled on simulated hardware
+(25) sh tools/test-usb-info.sh
+PASS synthetic USB identity, UTF-8, capacity, network evidence, device classes, Canon, replug and missing fields
+(26) sh tools/test-linked.sh
+PASS linked inventory validation, exact tokens, one-target IPC, camera descriptors, scanner routes and offline demo
+(27) sh tools/test-direct-watch.sh
+PASS 60 seconds, no action at 59999 ms, 60 countdown values, USB wake / removal / reconnect / wrong identity / storage / Wi-Fi / audio / webcam / recheck / conflict / single dispatch
+PASS single LAN peer, carrier loss, no IP, gateway, multiple devices, address change, untrusted or stale record, explicit clock port, IPP, camera profile, no repeat, sleep and busy screen
+(28) sh tools/test-qt.sh
+PASS 12 apps x 10 touch round trips, home, menu, page 2, back, status, no logo outside home
+PASS QT 20 MHz, rotation   0, brightness  85, changed frames 87, bytes/6s 1090059, peak 30570
+PASS QT 20 MHz, rotation 180, brightness 100, changed frames 87, bytes/6s 1091514, peak 30570
+PASS QT 18 MHz, rotation   0, brightness  85, changed frames 87, bytes/6s 1079910, peak 30089
+PASS QT 18 MHz, rotation 180, brightness 100, changed frames 87, bytes/6s 1081912, peak 30089
+PASS QT 16 MHz, rotation   0, brightness  85, changed frames 87, bytes/6s 1067581, peak 29674
+PASS QT 16 MHz, rotation 180, brightness 100, changed frames 87, bytes/6s 1067427, peak 29674
+PASS QT 14 MHz, rotation   0, brightness  85, changed frames 44, bytes/6s 584590, peak 31096
+PASS QT 14 MHz, rotation 180, brightness 100, changed frames 44, bytes/6s 584799, peak 31096
+PASS QT 12 MHz, rotation   0, brightness  85, changed frames 44, bytes/6s 576357, peak 30745
+PASS QT 12 MHz, rotation 180, brightness 100, changed frames 44, bytes/6s 576852, peak 30745
+PASS QT 10 MHz, rotation   0, brightness  85, changed frames 44, bytes/6s 568450, peak 30197
+PASS QT 10 MHz, rotation 180, brightness 100, changed frames 44, bytes/6s 569523, peak 30197
+PASS QT  4 MHz, rotation   0, brightness  85, changed frames 23, bytes/6s 318150, peak 34229
+PASS QT  4 MHz, rotation 180, brightness 100, changed frames 23, bytes/6s 318613, peak 34180
+PASS QT 20 MHz, rotation   0, brightness  10, changed frames 87, bytes/6s 965622, peak 27466
+PASS complete 6s loop, unchanged header + button, clock wrap, custom wallpaper, reset, sleep and wake.
+(29) sh tools/test-field.sh
+PASS mock T6, F6, stale data, field navigation, LAN, Wi-Fi, printer selection, attendance ping and optional TCP, private IPv4 and explicit direct-cable, camera input and frame cleanup, PC reports, gallery and wallpaper, awake during work, offline isolation.
+(30) sh tools/test-files.sh
+PASS file UI: upload + return, snapshots, stale/malformed/unsafe data, pages, busy, copy, move, UTF-8 rename, Wi-Fi isolation, delete guard, timeout, no replay, navigation.
+(31) sh tools/test-jack.sh
+PASS offline 3.5 mm jack controls, volume, mute, explicit tones, awake while idle, return and diagnostic mode.
+(32) sh tools/test-keyboard.sh
+PASS 33 key zones, 95 printable ASCII characters, UTF-8 scan and pages, manual SSID, 4 s reveal, WPA and open confirmation, erase, timeout, diagnostics and IPC errors (mock)
+(33) sh tools/test-landscape.sh
+PASS simulated 480x320 landscape, 153600 pixel targets, 4 corners, noise rejection, 33 key zones x 9 positions x 6 LCD rates, 1 MHz XPT2046 and navigation
+(34) sh tools/test-prefs.sh
+PASS Pi31 compatibility, unchanged preferences during trial, all clocks, rollback/cancel/save/restart, sliders, idle and AP.
+(35) sh tools/test-regions.sh
+home, 1000 ms x 45, 45 changes, old 1148646 B, new 643686 B, 44.0% less, 12.5 windows/change, 75.2 writes/change
+PASS all settings pages, recovery -> 10 MHz -> recovery simulated trial, sliders and navigation
+PASS LCD payload, RGB666 decoding, 180 deg, bounded dirty windows, sparse/dense random frames, clock trials, full repaint
+(36) sh tools/test-saved.sh
+OK saved Wi-Fi UI, mock transport, paging, toggles, consent, stale data, timeout and AP
+(37) sh tools/test-sleep.sh
+PASS full event loop, 60 s virtual timeout, one blackout, no dark LCD updates, wake redraw before backlight, consumed first press, second press opens launcher.
+(38) sh tools/test-splash.sh
+PASS loop reached complete home frame after readiness (no blank frame)
+(39) sh tools/test_light.sh
+PASS legacy PWM request ignored, software brightness only, analog audio PWM reserved
+(40) sh boot/test-boot.sh
+PASS startup units, temporary config, dry run, repeated application and restore
+(41) systemd-analyze verify --man=no --generators=no ai/pi3ai.service field/pi3field.service field/pi3ui-backlight.service media/pi3media.service network/pi3ui-ip-report.service boot/pi3ui-ready.service
+(42) systemd-analyze verify --man=no --generators=no --recursive-errors=no wifi/pi3ui-wifi.service
+(43) sha256sum -c SHA256SUMS
+PASS 43 local groups. Verify NetworkManager and actual hardware separately.

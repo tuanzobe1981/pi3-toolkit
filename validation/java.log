@@ -1,0 +1,10 @@
+PASS syntax only of 8 Java application sources
+PASS manifest, styles and accessory filter XML parsing
+PASS literal private IPv4, API path and header constraints
+PASS bounded HTTP framing, 64 KiB writes and simulated >2 GiB transfer counters
+PASS pre-body check accepts only bare 100 Continue, refuses timeouts, malformed or misleading success
+PASS AOA fragments, joined packets, length limits and invalid channel rejection
+PASS duplex AOA multiplexing on two independent emulated channels
+PASS TLS Expect with 1048659 B, 507/early EOF before file read, no retry, empty file without Expect
+PASS real loopback TLS discovery, wrong certificate refusal before HTTP, pairing isolation and authenticated GET
+PASS 118 assertions. Not an APK build or hardware test.

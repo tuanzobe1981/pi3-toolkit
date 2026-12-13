@@ -1,0 +1,32 @@
+[Unit]
+Description=Pi 3 field reports, photo browser and local files
+After=local-fs.target
+
+[Service]
+Type=exec
+User=pi3media
+Group=pi3media
+StateDirectory=pi3media
+StateDirectoryMode=0700
+RuntimeDirectory=pi3media
+RuntimeDirectoryMode=0700
+WorkingDirectory=/var/lib/pi3media
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=OMP_NUM_THREADS=1
+ExecStart=/usr/bin/python3 -I -B /opt/pi3ui/media/daemon.py
+UMask=0077
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+LimitCORE=0
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=18s
+
+[Install]
+WantedBy=multi-user.target

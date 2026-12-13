@@ -1,0 +1,7 @@
+PASS APK HTML, CSS and JavaScript match current sources. Running packaged assets.
+APK SHA-256 4940bd529816834abf1c5590856d4d7b726a105f2573ec045fca830d25ccb5e1
+PASS loopback TLS and authenticated frame packets, 401/403, 409 stale/other/replay, TFT edges and bounds
+PASS 390x844 app assets through HTTPS to simulated TFT, five taps, text, lock and resume
+PASS 844x390 app assets through HTTPS to simulated TFT, five taps, text, lock and resume
+PASS 320x640 app assets through HTTPS to simulated TFT, five taps, text, lock and resume
+PASS revoked controller denied while second remains paired. No test name, token or typed value in captured server logs.

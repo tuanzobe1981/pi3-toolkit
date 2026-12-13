@@ -1,0 +1,20 @@
+Pi3-07.html 12535879 bytes 91 screens 13 apps 10 animations
+motion changed pixels with 1% tolerance: 2093
+still changed pixels with 1% tolerance: 0
+Plug linked-camera OK (preview skip)
+Plug linked-printer OK (preview skip)
+Plug linked-clock OK (preview skip)
+Plug usb-storage OK (preview skip)
+Plug usb-wifi OK (preview skip)
+Plug usb-camera OK (preview skip)
+Plug usb-audio OK (preview skip)
+Plug plug-noip OK (preview skip)
+Plug plug-multiple OK (preview skip)
+Plug plug-lost OK (preview skip)
+Plug plug-unknown OK (preview skip)
+OK: Chromium simulated clock, all 60 countdown values, waiting at 59999ms, result at 60000ms
+OK: 11 direct plug outcomes, cancel on navigation, clear upload and replace during wait
+press changed pixels with 1% tolerance: 6252
+Mobile:  { buttons: 408, scenes: 91, apps: 13, links: 255 }
+Playwright touchscreen taps 408
+OK: offline CSP, pause, reduced motion, custom photo, reset, 13 viewport sizes, webp=true

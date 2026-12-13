@@ -1,0 +1,310 @@
+diff --git a/src/canon-lbp.drv b/src/canon-lbp.drv
+index c14e116..e19c315 100644
+--- a/src/canon-lbp.drv
++++ b/src/canon-lbp.drv
+@@ -1,3 +1,4 @@
++/* Pi3 CAPT, modified 2026-12-12. See CHANGES in the source kit. */
+ /*
+  * Canon CAPT LBP Printers
+  * captdriver PPD Source File
+@@ -14,7 +15,7 @@
+ 
+ Copyright "(C)2020 Moses Chong"
+ ColorModel "Gray/Grayscale" k chunky 2
+-Filter application/vnd.cups-raster 1 rastertocapt
++Filter application/vnd.cups-raster 1 rastertopi3capt
+ *Manufacturer "Canon Inc"
+ Version 0.1.4
+ {
+diff --git a/src/capt-command.c b/src/capt-command.c
+index 502c143..43a96a9 100644
+--- a/src/capt-command.c
++++ b/src/capt-command.c
+@@ -1,3 +1,4 @@
++/* Pi3 CAPT, modified 2026-12-12. See CHANGES in the source kit. */
+ /*
+  * Copyright (C) 2013 Alexey Galakhov <agalakhov@gmail.com>
+  *
+@@ -59,7 +60,7 @@ static void capt_send_buf(void)
+ 	while (iosize) {
+ 		cups_sc_status_t status;
+ 		uint8_t tmpbuf[128];
+-		size_t tmpsize = sizeof(tmpbuf);
++		int tmpsize = sizeof(tmpbuf);
+ 		size_t sendsize = iosize;
+ 		if (sendsize > 4096)
+ 			sendsize = 4096;
+@@ -70,7 +71,7 @@ static void capt_send_buf(void)
+ 		fflush(stdout);
+ 
+ 		status = cupsSideChannelDoRequest(CUPS_SC_CMD_DRAIN_OUTPUT,
+-				(char *) tmpbuf, (int *) &tmpsize, 1.0);
++				(char *) tmpbuf, &tmpsize, 1.0);
+ 		if (status != CUPS_SC_STATUS_OK) {
+ 			if (status == CUPS_SC_STATUS_TIMEOUT) {
+ 				/* Overcome race conditions in usb backend */
+@@ -93,7 +94,7 @@ static void capt_recv_buf(size_t offset, size_t expected)
+ 	}
+ 	fprintf(stderr, "DEBUG: CAPT: waiting for %u bytes\n", (unsigned) expected);
+ 	size = cupsBackChannelRead((char *) capt_iobuf + offset, expected, 15.0);
+-	if (size < 0) {
++	if (size <= 0) {
+ 		fprintf(stderr, "ERROR: CAPT: no reply from printer\n");
+ 		exit(1);
+ 	}
+@@ -104,15 +105,15 @@ const char *capt_identify(void)
+ {
+ 	while (1) {
+ 		cups_sc_status_t status;
+-		capt_iosize = sizeof(capt_iobuf) - 1;
++		int id_len = sizeof(capt_iobuf) - 1;
+ 		status = cupsSideChannelDoRequest(CUPS_SC_CMD_GET_DEVICE_ID,
+-				(char *) capt_iobuf, (int *) &capt_iosize, 60.0);
+-		if (status != CUPS_SC_STATUS_OK) {
++				(char *) capt_iobuf, &id_len, 60.0);
++		if (status != CUPS_SC_STATUS_OK || id_len <= 0 || (size_t) id_len >= sizeof(capt_iobuf)) {
+ 			fprintf(stderr, "ERROR: CAPT: unable to communicate with printer\n");
+ 			exit(1);
+ 		}
++		capt_iosize = (size_t)id_len;
+ 		capt_iobuf[capt_iosize] = '\0';
+-		fprintf(stderr, "DEBUG: CAPT: printer ID string %s\n", capt_iobuf);
+ 		if (capt_iosize)
+ 			return (const char*) capt_iobuf;
+ 		sleep(1);
+@@ -175,13 +176,13 @@ void capt_sendrecv(uint16_t cmd, const void *buf, size_t size, void *reply, size
+ 		capt_debug_buf("DEBUG", capt_iosize);
+ 	}
+ 	if (reply) {
+-		size_t copysize = reply_size ? *reply_size : capt_iosize;
+-		if (copysize > capt_iosize)
+-			copysize = capt_iosize;
++		size_t copysize = reply_size ? *reply_size : 0;
++		if (copysize > capt_iosize - 4)
++			copysize = capt_iosize - 4;
+ 		memcpy(reply, capt_iobuf + 4, copysize);
+ 	}
+ 	if (reply_size)
+-		*reply_size = capt_iosize;
++		*reply_size = capt_iosize - 4;
+ }
+ 
+ void capt_multi_begin(uint16_t cmd)
+diff --git a/src/capt-status.c b/src/capt-status.c
+index 6a11c34..e9a945a 100644
+--- a/src/capt-status.c
++++ b/src/capt-status.c
+@@ -1,3 +1,4 @@
++/* Pi3 CAPT, modified 2026-12-12. See CHANGES in the source kit. */
+ /*
+  * Copyright (C) 2013 Alexey Galakhov <agalakhov@gmail.com>
+  *
+@@ -54,12 +55,12 @@ static void decode_status(const uint8_t *s, size_t size)
+ {
+ 	status.status[0] = WORD(s[0], s[1]);
+ 
+-	if (size <= 2)
++	if (size < 10)
+ 		return;
+ 
+ 	status.status[1] = WORD(s[8], s[9]);
+ 
+-	if (size <= 10)
++	if (size < 40)
+ 		return;
+ 
+ 	status.status[2] = WORD(s[10], s[11]);
+diff --git a/src/paper.c b/src/paper.c
+index dc6b5e6..4d5b723 100644
+--- a/src/paper.c
++++ b/src/paper.c
+@@ -1,3 +1,4 @@
++/* Pi3 CAPT, modified 2026-12-12. See CHANGES in the source kit. */
+ /*
+  * Copyright (C) 2013 Alexey Galakhov <agalakhov@gmail.com>
+  *
+@@ -24,7 +25,8 @@
+ void page_set_dims(struct page_dims_s *dims, const struct cups_page_header2_s *header)
+ {
+ 	dims->media_type = header->cupsMediaType;
+-	strncpy(dims->media_size, header->MediaType, 64);
++	memcpy(dims->media_size, header->MediaType, sizeof(dims->media_size)-1);
++	dims->media_size[sizeof(dims->media_size)-1]=0;
+ 	dims->paper_width  = header->cupsWidth;  //header->PageSize[0] * header->HWResolution[0] / 72;
+ 	dims->paper_height = header->cupsHeight; //header->PageSize[1] * header->HWResolution[1] / 72;
+ 	dims->toner_save = header->cupsInteger[0];
+diff --git a/src/printer.c b/src/printer.c
+index 09be969..857e6b8 100644
+--- a/src/printer.c
++++ b/src/printer.c
+@@ -1,3 +1,4 @@
++/* Pi3 CAPT, modified 2026-12-12. See CHANGES in the source kit. */
+ /*
+  * Copyright (C) 2013 Alexey Galakhov <agalakhov@gmail.com>
+  *
+@@ -74,7 +75,6 @@ static const struct printer_ops_s *find_ops(const char *model, size_t size)
+ 	}
+ 	memcpy(mdl, model, size);
+ 	mdl[size] = '\0';
+-	fprintf(stderr, "DEBUG: CAPT: detected printer '%s'\n", mdl);
+ 
+ 	for (r = printer_recs; r; r = r->next) {
+ 		if (! strcmp(r->name, mdl)) {
+@@ -151,6 +151,6 @@ const struct printer_ops_s *printer_detect(void)
+ 		pos = delim + 1;
+ 	}
+ 
+-	fprintf(stderr, "ERROR: CAPT: unknown printer '%s'\n", ieee);
++	fprintf(stderr, "ERROR: CAPT: unknown printer\n");
+ 	exit(1);
+ }
+diff --git a/src/prn_lbp2900.c b/src/prn_lbp2900.c
+index ba6b7ac..a1c762c 100644
+--- a/src/prn_lbp2900.c
++++ b/src/prn_lbp2900.c
+@@ -1,3 +1,4 @@
++/* Pi3 CAPT, modified 2026-12-12. See CHANGES in the source kit. */
+ /*
+  * Copyright (C) 2013 Alexey Galakhov <agalakhov@gmail.com>
+  * Copyright (C) 2016 Alexei Gordeev <KP1533TM2@gmail.com>
+@@ -124,8 +125,8 @@ static void send_job_start(uint8_t fg, uint16_t page)
+ static void lbp2900_job_prologue(struct printer_state_s *state)
+ {
+ 	(void) state;
+-	uint8_t buf[8];
+-	size_t size;
++	uint8_t buf[8] = {0};
++	size_t size = sizeof(buf);
+ 
+ 	capt_sendrecv(CAPT_IDENT, NULL, 0, NULL, 0);
+ 	sleep(1);
+@@ -134,6 +135,7 @@ static void lbp2900_job_prologue(struct printer_state_s *state)
+ 
+ 	capt_sendrecv(CAPT_START_0, NULL, 0, NULL, 0);
+ 	capt_sendrecv(CAPT_JOB_BEGIN, magicbuf_0, ARRAY_SIZE(magicbuf_0), buf, &size);
++	if (size < 4) { fprintf(stderr, "ERROR: CAPT: incomplete job reply\n"); exit(1); }
+ 	job=WORD(buf[2], buf[3]);
+ 
+ 	capt_sendrecv(CAPT_GPIO, lbp3010_gpio_init, ARRAY_SIZE(lbp3010_gpio_init), NULL, 0);
+@@ -146,8 +148,8 @@ static void lbp2900_job_prologue(struct printer_state_s *state)
+ static void lbp3000_job_prologue(struct printer_state_s *state)
+ {
+ 	(void) state;
+-	uint8_t buf[8];
+-	size_t size;
++	uint8_t buf[8] = {0};
++	size_t size = sizeof(buf);
+ 
+ 	capt_sendrecv(CAPT_IDENT, NULL, 0, NULL, 0);
+ 	sleep(1);
+@@ -156,6 +158,7 @@ static void lbp3000_job_prologue(struct printer_state_s *state)
+ 
+ 	capt_sendrecv(CAPT_START_0, NULL, 0, NULL, 0);
+ 	capt_sendrecv(CAPT_JOB_BEGIN, magicbuf_0, ARRAY_SIZE(magicbuf_0), buf, &size);
++	if (size < 4) { fprintf(stderr, "ERROR: CAPT: incomplete job reply\n"); exit(1); }
+ 	job=WORD(buf[2], buf[3]);
+ 
+ 	/* LBP-3000 prints the very first printjob perfectly
+@@ -174,8 +177,8 @@ static void lbp3000_job_prologue(struct printer_state_s *state)
+ static void lbp3010_job_prologue(struct printer_state_s *state)
+ {
+ 	(void) state;
+-	uint8_t buf[8];
+-	size_t size;
++	uint8_t buf[8] = {0};
++	size_t size = sizeof(buf);
+ 
+ 	capt_sendrecv(CAPT_IDENT, NULL, 0, NULL, 0);
+ 	sleep(1);
+@@ -184,6 +187,7 @@ static void lbp3010_job_prologue(struct printer_state_s *state)
+ 
+ 	capt_sendrecv(CAPT_START_0, NULL, 0, NULL, 0);
+ 	capt_sendrecv(CAPT_JOB_BEGIN, magicbuf_0, ARRAY_SIZE(magicbuf_0), buf, &size);
++	if (size < 4) { fprintf(stderr, "ERROR: CAPT: incomplete job reply\n"); exit(1); }
+ 	job=WORD(buf[2], buf[3]);
+ 
+ 	capt_sendrecv(CAPT_GPIO, lbp3010_gpio_init, ARRAY_SIZE(lbp3010_gpio_init), NULL, 0);
+@@ -196,8 +200,8 @@ static void lbp3010_job_prologue(struct printer_state_s *state)
+ static void lbp6000_job_prologue(struct printer_state_s *state)
+ {
+ 	(void) state;
+-	uint8_t buf[8];
+-	size_t size;
++	uint8_t buf[8] = {0};
++	size_t size = sizeof(buf);
+ 
+ 	capt_sendrecv(CAPT_IDENT, NULL, 0, NULL, 0);
+ 	sleep(1);
+@@ -206,6 +210,7 @@ static void lbp6000_job_prologue(struct printer_state_s *state)
+ 
+ 	capt_sendrecv(CAPT_START_0, NULL, 0, NULL, 0);
+ 	capt_sendrecv(CAPT_JOB_BEGIN, magicbuf_0, ARRAY_SIZE(magicbuf_0), buf, &size);
++	if (size < 4) { fprintf(stderr, "ERROR: CAPT: incomplete job reply\n"); exit(1); }
+ 	job=WORD(buf[2], buf[3]);
+ 
+ 	capt_sendrecv(CAPT_GPIO, lbp3010_gpio_init, ARRAY_SIZE(lbp3010_gpio_init), NULL, 0);
+@@ -547,5 +552,3 @@ static struct lbp2900_ops_s lbp6000_ops = {
+ };
+ 
+ register_printer("LBP3010/LBP3018/LBP3050", lbp3010_ops.ops, WORKS);
+-register_printer("LBP3100/LBP3108/LBP3150", lbp3010_ops.ops, EXPERIMENTAL);
+-register_printer("LBP6000/LBP6018", lbp6000_ops.ops, EXPERIMENTAL);
+diff --git a/src/rastertocapt.c b/src/rastertocapt.c
+index 09f890d..f73b252 100644
+--- a/src/rastertocapt.c
++++ b/src/rastertocapt.c
+@@ -1,3 +1,4 @@
++/* Pi3 CAPT, modified 2026-12-12. See CHANGES in the source kit. */
+ /*
+  * Copyright (C) 2013 Alexey Galakhov <agalakhov@gmail.com>
+  *
+@@ -243,6 +244,7 @@ static void do_print(int fd)
+ 	state->ipage = 0;
+ 
+ 	raster = cupsRasterOpen(fd, CUPS_RASTER_READ);
++	if (!raster) { fprintf(stderr, "ERROR: CAPT: invalid raster stream\n"); exit(1); }
+ 
+ 	fprintf(stderr, "DEBUG: CAPT: rastertocapt is rendering\n");
+ 
+@@ -254,6 +256,14 @@ static void do_print(int fd)
+ 
+ 			if (! cupsRasterReadHeader2(raster, &header))
+ 				break; /* no more pages */
++            if (header.cupsBitsPerPixel != 1 || !header.cupsWidth || header.cupsWidth > 10000 ||
++                !header.cupsHeight || header.cupsHeight > 14000 ||
++                !header.cupsBytesPerLine || header.cupsBytesPerLine > 1600 ||
++                !header.PageSize[0] || header.PageSize[0] > 1024 ||
++                !header.cupsRowCount || header.cupsRowCount > 256) {
++                fprintf(stderr, "ERROR: CAPT: unsupported raster dimensions\n");
++                exit(1);
++            }
+ 
+ 			cached_page = calloc(1, sizeof(struct cached_page_s));
+ 			if (! cached_page)
+@@ -329,8 +339,10 @@ static void do_print(int fd)
+ 		in_job = false;
+ 	}
+ 
+-	if (! state->ipage)
++	if (! state->ipage) {
+ 		fprintf(stderr, "ERROR: CAPT: no pages in job\n");
++		exit(1);
++	}
+ 
+ 	cupsRasterClose(raster);
+ 	free_state();
+diff --git a/src/std.h b/src/std.h
+index 5410237..f43982d 100644
+--- a/src/std.h
++++ b/src/std.h
+@@ -1,3 +1,4 @@
++/* Pi3 CAPT, modified 2026-12-12. See CHANGES in the source kit. */
+ /*
+  * Copyright (C) 2013 Alexey Galakhov <agalakhov@gmail.com>
+  *
+@@ -30,4 +31,4 @@
+ #define container_of(ptr, type, member) \
+ 	((type *) ((char *) ptr - offsetof(type, member)))
+ 
+-#define debug true
++#define debug false

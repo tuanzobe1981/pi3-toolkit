@@ -1,0 +1,8 @@
+PI3UI-V08-AI
+PASS boot / tools / clock / network / camera / PC / printer / system monitor / jack controls / Wi-Fi QR, local keyboard, cancel / display / audio / speed confirmation, timeout and rollback / screen sleep / touch
+armhf exact 91
+ede1b0bf3e62de2e64f96ff9d6e448f89c991130299ceaeee114bfe8a2cef6f5  bin/pi-ui-armhf
+PI3UI-V08-AI
+PASS boot / tools / clock / network / camera / PC / printer / system monitor / jack controls / Wi-Fi QR, local keyboard, cancel / display / audio / speed confirmation, timeout and rollback / screen sleep / touch
+arm64 exact 91
+d109b20558d5871c19dc99cd23a48203d19c6a12e33d377d9b6bc2066f7eed57  bin/pi-ui-arm64

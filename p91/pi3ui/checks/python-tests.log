@@ -1,0 +1,343 @@
+Python 3.13.5, qrcode 8.2. Offline tests. Mock backup/apply messages removed from V06 test output. Mock devices, loopback only.
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+
+$ /usr/bin/python3 -B -I tools/test_print_drivers.py -v
+test_commit_only_signed (__main__.TestDrivers.test_commit_only_signed) ... ok
+test_conflicts (__main__.TestDrivers.test_conflicts) ... ok
+test_dependency_filters (__main__.TestDrivers.test_dependency_filters) ... ok
+test_existing (__main__.TestDrivers.test_existing) ... ok
+test_no_sharing (__main__.TestDrivers.test_no_sharing) ... ok
+test_plan (__main__.TestDrivers.test_plan) ... ok
+test_signatures (__main__.TestDrivers.test_signatures) ... ok
+test_unavailable (__main__.TestDrivers.test_unavailable) ... ok
+test_verify (__main__.TestDrivers.test_verify) ... ok
+test_wrong_target (__main__.TestDrivers.test_wrong_target) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.015s
+
+OK
+Exit 0
+
+$ /usr/bin/python3 -B -I tools/test-update-pi06.py -v
+test_album_already_present (__main__.Transaction.test_album_already_present) ... ok
+test_album_post_change (__main__.Transaction.test_album_post_change) ... ok
+test_backlight_boot_failure (__main__.Transaction.test_backlight_boot_failure) ... ok
+test_backlight_ipc_failure (__main__.Transaction.test_backlight_ipc_failure) ... ok
+test_bad_config (__main__.Transaction.test_bad_config) ... ok
+test_bad_prior_files (__main__.Transaction.test_bad_prior_files) ... ok
+test_fail_safe_busy (__main__.Transaction.test_fail_safe_busy) ... ok
+test_field_helper_pin_and_mode (__main__.Transaction.test_field_helper_pin_and_mode) ... ok
+test_field_idle_state (__main__.Transaction.test_field_idle_state) ... ok
+test_ipc_failure (__main__.Transaction.test_ipc_failure) ... ok
+test_light_dependency_gate (__main__.Transaction.test_light_dependency_gate) ... ok
+test_light_unit_tampered (__main__.Transaction.test_light_unit_tampered) ... ok
+test_media_failure (__main__.Transaction.test_media_failure) ... ok
+test_modified_retired_app (__main__.Transaction.test_modified_retired_app) ... ok
+test_no_headphones (__main__.Transaction.test_no_headphones) ... ok
+test_partial_install_failure (__main__.Transaction.test_partial_install_failure) ... ok
+test_pins (__main__.Transaction.test_pins) ... ok
+test_plan_again_after_rollback (__main__.Transaction.test_plan_again_after_rollback) ... ok
+test_plan_and_apply (__main__.Transaction.test_plan_and_apply) ... ok
+test_restore_corrupt_backup (__main__.Transaction.test_restore_corrupt_backup) ... ok
+test_restore_rejects_conflicts (__main__.Transaction.test_restore_rejects_conflicts) ... ok
+test_ui_failure (__main__.Transaction.test_ui_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.810s
+
+OK
+Exit 0
+
+$ /usr/bin/python3 -B -I tools/test_find_pi.py -v
+test_exclusions (__main__.FindPi.test_exclusions) ... ok
+test_gateway (__main__.FindPi.test_gateway) ... ok
+test_invalid_input (__main__.FindPi.test_invalid_input) ... ok
+test_multiple (__main__.FindPi.test_multiple) ... ok
+test_nested_model (__main__.FindPi.test_nested_model) ... ok
+test_redaction (__main__.FindPi.test_redaction) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.258s
+
+OK
+Exit 0
+
+$ /usr/bin/python3 -B -I tools/test_speaker.py -v
+test_block (__main__.Speaker.test_block) ... ok
+test_errors (__main__.Speaker.test_errors) ... ok
+test_listing (__main__.Speaker.test_listing) ... ok
+test_reject_wrong_model_or_usb (__main__.Speaker.test_reject_wrong_model_or_usb) ... ok
+test_signal (__main__.Speaker.test_signal) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.110s
+
+OK
+Exit 0
+
+$ (cd field && /usr/bin/python3 -B -m unittest discover -v)
+test_cable (test_attendance.Session.test_cable) ... ok
+test_limits (test_attendance.Session.test_limits) ... ok
+test_no_port (test_attendance.Session.test_no_port) ... ok
+test_one_port (test_attendance.Session.test_one_port) ... ok
+test_ping (test_attendance.Session.test_ping) ... ok
+test_refresh (test_attendance.Session.test_refresh) ... ok
+test_wrong_subnet (test_attendance.Session.test_wrong_subnet) ... ok
+test_brand_live_only_until_cancel (test_camera.Brands.test_brand_live_only_until_cancel) ... ok
+test_eth0_selection_sends_one_camera_request_pair (test_camera.Brands.test_eth0_selection_sends_one_camera_request_pair) ... ok
+test_no_matching_link (test_camera.Brands.test_no_matching_link) ... ok
+test_no_user_supplied_url_or_credentials_fallback (test_camera.Brands.test_no_user_supplied_url_or_credentials_fallback) ... ok
+test_presets (test_camera.Brands.test_presets) ... ok
+test_verified_link_no_fallback (test_camera.Brands.test_verified_link_no_fallback) ... ok
+test_allow_only_direct_private_url (test_camera.Config.test_allow_only_direct_private_url) ... ok
+test_auth_policies (test_camera.Config.test_auth_policies) ... ok
+test_lan_route (test_camera.Config.test_lan_route) ... ok
+test_metadata_is_local_and_redacted (test_camera.Config.test_metadata_is_local_and_redacted) ... ok
+test_missing_or_empty (test_camera.Config.test_missing_or_empty) ... ok
+test_mode_owner_and_link (test_camera.Config.test_mode_owner_and_link) ... ok
+test_cancel_clears_private_frame (test_camera.Preview.test_cancel_clears_private_frame) ... ok
+test_drop_old_frame_after_error (test_camera.Preview.test_drop_old_frame_after_error) ... ok
+test_no_camera_or_stale_index (test_camera.Preview.test_no_camera_or_stale_index) ... ok
+test_non_jpeg_blocked_before_decode (test_camera.Preview.test_non_jpeg_blocked_before_decode) ... ok
+test_real_decoder (test_camera.Preview.test_real_decoder) ... ok
+test_chunked (test_camera.Transport.test_chunked) ... ok
+test_digest_one_challenge (test_camera.Transport.test_digest_one_challenge) ... ok
+test_failed_login_stops (test_camera.Transport.test_failed_login_stops) ... ok
+test_get_only (test_camera.Transport.test_get_only) ... ok
+test_jpeg_limits (test_camera.Transport.test_jpeg_limits) ... ok
+test_no_redirect (test_camera.Transport.test_no_redirect) ... ok
+test_no_route (test_camera.Transport.test_no_route) ... ok
+test_bad_schema_and_content (test_computer.Report.test_bad_schema_and_content) ... ok
+test_confined_folder (test_computer.Report.test_confined_folder) ... ok
+test_document_limits (test_computer.Report.test_document_limits) ... ok
+test_empty_and_filters (test_computer.Report.test_empty_and_filters) ... ok
+test_export_contract_only (test_computer.Report.test_export_contract_only) ... ok
+test_full_os_build (test_computer.Report.test_full_os_build) ... ok
+test_good_report (test_computer.Report.test_good_report) ... ok
+test_newest_first (test_computer.Report.test_newest_first) ... ok
+test_optional_and_limit_warnings (test_computer.Report.test_optional_and_limit_warnings) ... ok
+test_refuse_special_or_linked_files (test_computer.Report.test_refuse_special_or_linked_files) ... ok
+test_controller (test_field.Loops.test_controller) ... ok
+test_main (test_field.Loops.test_main) ... ok
+test_network_throughput (test_field.Loops.test_network_throughput) ... ok
+test_top (test_field.Loops.test_top) ... ok
+test_unplug (test_field.Loops.test_unplug) ... ok
+test_bind (test_field.Unit.test_bind) ... ok
+test_cable (test_field.Unit.test_cable) ... ok
+test_details (test_field.Unit.test_details) ... ok
+test_dns (test_field.Unit.test_dns) ... ok
+test_hold (test_field.Unit.test_hold) ... ok
+test_link (test_field.Unit.test_link) ... ok
+test_messages (test_field.Unit.test_messages) ... ok
+test_protect_dhcp (test_field.Unit.test_protect_dhcp) ... ok
+test_tone (test_field.Unit.test_tone) ... ok
+test_denied_and_malformed (test_ipp_printer.IPP.test_denied_and_malformed) ... ok
+test_eth0_route (test_ipp_printer.IPP.test_eth0_route) ... ok
+test_frame_limits (test_ipp_printer.IPP.test_frame_limits) ... ok
+test_idle_processing_stopped (test_ipp_printer.IPP.test_idle_processing_stopped) ... ok
+test_ipp_operation_only (test_ipp_printer.IPP.test_ipp_operation_only) ... ok
+test_reasons_and_vendor_support_code (test_ipp_printer.IPP.test_reasons_and_vendor_support_code) ... ok
+test_warning_and_report_suffix (test_ipp_printer.IPP.test_warning_and_report_suffix) ... ok
+test_advertised_usb_and_secure_lan (test_ipp_printer.Transport.test_advertised_usb_and_secure_lan) ... ok
+test_device_binding_and_source_check (test_ipp_printer.Transport.test_device_binding_and_source_check) ... ok
+test_invalid_hosts_paths_ports (test_ipp_printer.Transport.test_invalid_hosts_paths_ports) ... ok
+test_no_redirect_auth_or_oversize (test_ipp_printer.Transport.test_no_redirect_auth_or_oversize) ... ok
+test_real_message_mock_streams (test_ipp_printer.Transport.test_real_message_mock_streams) ... ok
+test_same_host_fallback (test_ipp_printer.Transport.test_same_host_fallback) ... ok
+test_timeout_and_cancellation (test_ipp_printer.Transport.test_timeout_and_cancellation) ... ok
+test_tls_uses_machine_trust_store (test_ipp_printer.Transport.test_tls_uses_machine_trust_store) ... ok
+test_browse_reads_only_resolved_matching_records (test_printer_scan.Adapter.test_browse_reads_only_resolved_matching_records) ... ok
+test_fingerprint_tracks_usb_and_carrier (test_printer_scan.Adapter.test_fingerprint_tracks_usb_and_carrier) ... ok
+test_ipp_usb_requires_running_daemon_root_listener_and_matching_port (test_printer_scan.Adapter.test_ipp_usb_requires_running_daemon_root_listener_and_matching_port) ... ok
+test_disable_lan_when_unplugged_or_usb_only (test_printer_scan.Discovery.test_disable_lan_when_unplugged_or_usb_only) ... ok
+test_jam_keeps_reported_model_and_service_error_shows_advertisement (test_printer_scan.Discovery.test_jam_keeps_reported_model_and_service_error_shows_advertisement) ... ok
+test_merge_services_query_only_selected (test_printer_scan.Discovery.test_merge_services_query_only_selected) ... ok
+test_no_physical_ipp_usb_means_no_loopback (test_printer_scan.Discovery.test_no_physical_ipp_usb_means_no_loopback) ... ok
+test_partial_ipp_usb_publication_never_duplicates (test_printer_scan.Discovery.test_partial_ipp_usb_publication_never_duplicates) ... ok
+test_reject_unverified_ipp_usb_listener (test_printer_scan.Discovery.test_reject_unverified_ipp_usb_listener) ... ok
+test_secure_and_legacy (test_printer_scan.Discovery.test_secure_and_legacy) ... ok
+test_selection_cap_and_title_width (test_printer_scan.Discovery.test_selection_cap_and_title_width) ... ok
+test_sysfs_legacy_without_avahi (test_printer_scan.Discovery.test_sysfs_legacy_without_avahi) ... ok
+test_usb_ipp_legacy_and_lan_count_once_each (test_printer_scan.Discovery.test_usb_ipp_legacy_and_lan_count_once_each) ... ok
+test_watch_detects_change_while_idle (test_printer_scan.Discovery.test_watch_detects_change_while_idle) ... ok
+test_watch_drops_stale_status_and_resets_on_unplug (test_printer_scan.Discovery.test_watch_drops_stale_status_and_resets_on_unplug) ... ok
+test_discard_wifi_public_and_unrelated_advertisements (test_printer_scan.Records.test_discard_wifi_public_and_unrelated_advertisements) ... ok
+test_lan_and_local_queues (test_printer_scan.Records.test_lan_and_local_queues) ... ok
+test_legacy_ports_and_bad_paths_are_not_ipp_sessions (test_printer_scan.Records.test_legacy_ports_and_bad_paths_are_not_ipp_sessions) ... ok
+test_no_other_loopback_or_local_path (test_printer_scan.Records.test_no_other_loopback_or_local_path) ... ok
+test_absent (test_usb_printer.Printer.test_absent) ... ok
+test_basic_status_flags (test_usb_printer.Printer.test_basic_status_flags) ... ok
+test_cannot_infer_ipp_from_broken_descriptors (test_usb_printer.Printer.test_cannot_infer_ipp_from_broken_descriptors) ... ok
+test_dedup_canon_first_and_clamp (test_usb_printer.Printer.test_dedup_canon_first_and_clamp) ... ok
+test_ipp_protocol_active_and_alternate (test_usb_printer.Printer.test_ipp_protocol_active_and_alternate) ... ok
+test_no_serial_or_command_string (test_usb_printer.Printer.test_no_serial_or_command_string) ... ok
+test_one_driver_query_only_when_bound (test_usb_printer.Printer.test_one_driver_query_only_when_bound) ... ok
+test_only_printers (test_usb_printer.Printer.test_only_printers) ... ok
+test_permission_and_busy (test_usb_printer.Printer.test_permission_and_busy) ... ok
+test_readonly_ioctl_and_close (test_usb_printer.Printer.test_readonly_ioctl_and_close) ... ok
+test_regular_node_never_opened (test_usb_printer.Printer.test_regular_node_never_opened) ... ok
+test_timeout_no_second_probe (test_usb_printer.Printer.test_timeout_no_second_probe) ... ok
+test_vendor_only_no_io (test_usb_printer.Printer.test_vendor_only_no_io) ... ok
+
+----------------------------------------------------------------------
+Ran 102 tests in 1.251s
+
+OK
+Exit 0
+
+$ (cd media && /usr/bin/python3 -B -m unittest discover -v)
+test_bad_data_and_size (test_album.Gallery.test_bad_data_and_size) ... ok
+test_clamp_and_top_hundred (test_album.Gallery.test_clamp_and_top_hundred) ... ok
+test_empty_reset (test_album.Gallery.test_empty_reset) ... ok
+test_exif (test_album.Gallery.test_exif) ... ok
+test_formats_and_colors (test_album.Gallery.test_formats_and_colors) ... ok
+test_no_symlink_directory_or_wallpaper (test_album.Gallery.test_no_symlink_directory_or_wallpaper) ... ok
+test_only_regular_files_top_level (test_album.Gallery.test_only_regular_files_top_level) ... ok
+test_order_change_requires_reselection (test_album.Gallery.test_order_change_requires_reselection) ... ok
+test_race_during_wallpaper_generation (test_album.Gallery.test_race_during_wallpaper_generation) ... ok
+test_requires_seen_current_file (test_album.Gallery.test_requires_seen_current_file) ... ok
+test_reset_at_current_index (test_album.Gallery.test_reset_at_current_index) ... ok
+test_rgb565_preview_and_cover (test_album.Gallery.test_rgb565_preview_and_cover) ... ok
+test_unknown_commands_no_effect (test_album.Gallery.test_unknown_commands_no_effect) ... ok
+test_webp_dimensions_before_decode (test_album.Gallery.test_webp_dimensions_before_decode) ... ok
+test_capacity_unit_is_tenths_of_gib (test_desk.Desk.test_capacity_unit_is_tenths_of_gib) ... ok
+test_close_during_pc_load_discards_result_and_keeps_portal_alive (test_desk.Desk.test_close_during_pc_load_discards_result_and_keeps_portal_alive) ... ok
+test_expire_on_ip_change_or_portal_timeout (test_desk.Desk.test_expire_on_ip_change_or_portal_timeout) ... ok
+test_expire_on_lost_ui (test_desk.Desk.test_expire_on_lost_ui) ... ok
+test_file_manager_and_malformed_messages (test_desk.Desk.test_file_manager_and_malformed_messages) ... ok
+test_local_addresses_only (test_desk.Desk.test_local_addresses_only) ... ok
+test_no_ip_and_qr_failure (test_desk.Desk.test_no_ip_and_qr_failure) ... ok
+test_open_requires_heartbeat_and_pin_not_in_qr (test_desk.Desk.test_open_requires_heartbeat_and_pin_not_in_qr) ... ok
+test_pc_error_does_not_show_exception (test_desk.Desk.test_pc_error_does_not_show_exception) ... ok
+test_pc_report_from_common_and_close (test_desk.Desk.test_pc_report_from_common_and_close) ... ok
+test_photo_close_then_pc_does_not_leave_stale_image (test_desk.Desk.test_photo_close_then_pc_does_not_leave_stale_image) ... ok
+test_photo_wallpaper_and_exit (test_desk.Desk.test_photo_wallpaper_and_exit) ... ok
+test_bad_commands (test_files.FileTests.test_bad_commands) ... ok
+test_busy_and_cancel (test_files.FileTests.test_busy_and_cancel) ... ok
+test_destination_substitution (test_files.FileTests.test_destination_substitution) ... ok
+test_list_and_pages (test_files.FileTests.test_list_and_pages) ... ok
+test_mid_copy_changed_file (test_files.FileTests.test_mid_copy_changed_file) ... ok
+test_no_clobber (test_files.FileTests.test_no_clobber) ... ok
+test_no_special_files (test_files.FileTests.test_no_special_files) ... ok
+test_rename_copy_move_delete (test_files.FileTests.test_rename_copy_move_delete) ... ok
+test_source_substitution (test_files.FileTests.test_source_substitution) ... ok
+test_stale_or_late (test_files.FileTests.test_stale_or_late) ... ok
+test_two_gib_reserved (test_files.FileTests.test_two_gib_reserved) ... ok
+test_close_or_duplicate_during_probe (test_upload.ImportTest.test_close_or_duplicate_during_probe) ... ok
+test_expired_transfer_without_progress (test_upload.ImportTest.test_expired_transfer_without_progress) ... ok
+test_failure_cleanup (test_upload.ImportTest.test_failure_cleanup) ... ok
+test_invalid_names (test_upload.ImportTest.test_invalid_names) ... ok
+test_loopback_http (test_upload.ImportTest.test_loopback_http) ... ok
+test_multiple_files (test_upload.ImportTest.test_multiple_files) ... ok
+test_network_binds_single_interface (test_upload.ImportTest.test_network_binds_single_interface) ... ok
+test_no_overwrite_symlink_or_regular (test_upload.ImportTest.test_no_overwrite_symlink_or_regular) ... ok
+test_one_long_stream_may_finish (test_upload.ImportTest.test_one_long_stream_may_finish) ... ok
+test_pin_and_limit (test_upload.ImportTest.test_pin_and_limit) ... ok
+test_private_only (test_upload.ImportTest.test_private_only) ... ok
+test_shared_extension_filter_and_cleanup (test_upload.ImportTest.test_shared_extension_filter_and_cleanup) ... ok
+test_shared_folder_all_formats (test_upload.ImportTest.test_shared_folder_all_formats) ... ok
+test_video_destinations (test_upload.ImportTest.test_video_destinations) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.457s
+
+OK
+Exit 0
+
+$ (cd wifi && /usr/bin/python3 -B -m unittest discover -v)
+test_ap_cache_direct_success (test_local.Direct.test_ap_cache_direct_success) ... ok
+test_ap_ssh_race (test_local.Direct.test_ap_ssh_race) ... ok
+test_direct_success_duplicate_and_unknown (test_local.Direct.test_direct_success_duplicate_and_unknown) ... ok
+test_external_switch_before_submit (test_local.Direct.test_external_switch_before_submit) ... ok
+test_hold_if_screen_crashes (test_local.Direct.test_hold_if_screen_crashes) ... ok
+test_hold_release_and_expire (test_local.Direct.test_hold_release_and_expire) ... ok
+test_invalid_and_stale (test_local.Direct.test_invalid_and_stale) ... ok
+test_new_ssh_after_submission (test_local.Direct.test_new_ssh_after_submission) ... ok
+test_restore_on_failure (test_local.Direct.test_restore_on_failure) ... ok
+test_scan_with_ssh (test_local.Direct.test_scan_with_ssh) ... ok
+test_bind_permissions (test_local.Protocol.test_bind_permissions) ... ok
+test_credentials_and_freshness (test_local.Protocol.test_credentials_and_freshness) ... ok
+test_invalid (test_local.Protocol.test_invalid) ... ok
+test_station_guard (test_local.Protocol.test_station_guard) ... ok
+test_valid (test_local.Protocol.test_valid) ... ok
+test_bound (test_portal.Tests.test_bound) ... ok
+test_escape (test_portal.Tests.test_escape) ... ok
+test_forgeries (test_portal.Tests.test_forgeries) ... ok
+test_ok (test_portal.Tests.test_ok) ... ok
+test_reject (test_portal.Tests.test_reject) ... ok
+test_commit_prior_off (test_saved.Profiles.test_commit_prior_off) ... ok
+test_defaults_and_preference (test_saved.Profiles.test_defaults_and_preference) ... ok
+test_filters (test_saved.Profiles.test_filters) ... ok
+test_grouping (test_saved.Profiles.test_grouping) ... ok
+test_no_unlisted_uuid (test_saved.Profiles.test_no_unlisted_uuid) ... ok
+test_persisted_only (test_saved.Profiles.test_persisted_only) ... ok
+test_update_all_matches (test_saved.Profiles.test_update_all_matches) ... ok
+test_verification_and_rollback (test_saved.Profiles.test_verification_and_rollback) ... ok
+test_automatic_ap_with_auto_off (test_saved.SavedService.test_automatic_ap_with_auto_off) ... ok
+test_cap_and_error (test_saved.SavedService.test_cap_and_error) ... ok
+test_commit_failure_restores_previous (test_saved.SavedService.test_commit_failure_restores_previous) ... ok
+test_failure_to_read_profile_does_not_seize_network (test_saved.SavedService.test_failure_to_read_profile_does_not_seize_network) ... ok
+test_file_preserves_spaces (test_saved.SavedService.test_file_preserves_spaces) ... ok
+test_no_automatic_ap_with_remembered_auto_but_manual_allowed (test_saved.SavedService.test_no_automatic_ap_with_remembered_auto_but_manual_allowed) ... ok
+test_packet (test_saved.SavedService.test_packet) ... ok
+test_automatic_after_ready_once (test_wifi.Tests.test_automatic_after_ready_once) ... ok
+test_connected_untouched (test_wifi.Tests.test_connected_untouched) ... ok
+test_external_switch (test_wifi.Tests.test_external_switch) ... ok
+test_failure (test_wifi.Tests.test_failure) ... ok
+test_lost_ap (test_wifi.Tests.test_lost_ap) ... ok
+test_network_guard (test_wifi.Tests.test_network_guard) ... ok
+test_qr (test_wifi.Tests.test_qr) ... ok
+test_scan (test_wifi.Tests.test_scan) ... ok
+test_ssh_block (test_wifi.Tests.test_ssh_block) ... ok
+test_stop (test_wifi.Tests.test_stop) ... ok
+test_success (test_wifi.Tests.test_success) ... ok
+test_tunnel (test_wifi.Tests.test_tunnel) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 0.065s
+
+OK
+Exit 0
+
+$ (cd network && /usr/bin/python3 -B -m unittest discover -v)
+test_changed (test_registered.Integration.test_changed) ... ok
+test_identity (test_registered.Integration.test_identity) ... ok
+test_negative_ack (test_registered.Integration.test_negative_ack) ... ok
+test_ordered (test_registered.Integration.test_ordered) ... ok
+test_boot_and_coalesce_same_ip (test_report_ip.AddressReport.test_boot_and_coalesce_same_ip) ... ok
+test_dual_routes (test_report_ip.AddressReport.test_dual_routes) ... ok
+test_exclude_ap_aliases_and_link_local (test_report_ip.AddressReport.test_exclude_ap_aliases_and_link_local) ... ok
+test_failure_backoff_and_new_event (test_report_ip.AddressReport.test_failure_backoff_and_new_event) ... ok
+test_fixed_adapter_and_ack (test_report_ip.AddressReport.test_fixed_adapter_and_ack) ... ok
+test_lease_renew_no_dispatcher (test_report_ip.AddressReport.test_lease_renew_no_dispatcher) ... ok
+test_no_starvation (test_report_ip.AddressReport.test_no_starvation) ... ok
+test_offline_reconnect (test_report_ip.AddressReport.test_offline_reconnect) ... ok
+test_payload_is_minimal (test_report_ip.AddressReport.test_payload_is_minimal) ... ok
+test_snapshot_error (test_report_ip.AddressReport.test_snapshot_error) ... ok
+test_timeout (test_report_ip.AddressReport.test_timeout) ... ok
+test_untrusted_adapter (test_report_ip.AddressReport.test_untrusted_adapter) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.003s
+
+OK
+Exit 0
+
+Python unittest 259 / 259 passed, 0 skips. V07 update tests run separately.
+
+$ systemd-analyze verify --man=no --generators=no field/pi3field.service field/pi3ui-backlight.service media/pi3media.service network/pi3ui-ip-report.service boot/pi3ui-ready.service
+Exit 0
+
+$ systemd-analyze verify --man=no --generators=no wifi/pi3ui-wifi.service
+pi3ui-wifi.service: Failed to create pi3ui-wifi.service/start: Unit NetworkManager.service not found.
+Exit 1
+
+$ systemd-analyze verify --man=no --generators=no --recursive-errors=no wifi/pi3ui-wifi.service
+Exit 0
+
+$ sh boot/test-boot.sh
+PASS startup units, temporary config, dry run, repeated application and restore
+Exit 0
+
+NetworkManager.service absent on test host. Static Wi-Fi unit check only, verify full dependency graph on Pi. Boot checks ran in a temporary root with a stand-in executable. No real boot or service change.

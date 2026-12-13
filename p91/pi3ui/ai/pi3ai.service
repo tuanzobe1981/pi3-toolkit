@@ -1,0 +1,36 @@
+[Unit]
+Description=PI3 read-only GPT diagnostic assistant
+After=local-fs.target
+
+[Service]
+Type=exec
+User=pi3ai
+Group=pi3ai
+UMask=0077
+RuntimeDirectory=pi3ai
+RuntimeDirectoryMode=0700
+StateDirectory=pi3ai
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/pi3ai
+ExecStart=/usr/bin/python3 -I -B /opt/pi3ai/service.py serve
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=6s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+LimitCORE=0
+MemoryMax=100M
+TasksMax=12
+
+[Install]
+WantedBy=multi-user.target

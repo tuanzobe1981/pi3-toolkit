@@ -1,0 +1,24 @@
+PASS private backlight datagrams 0/1, wrong owner, permissions, links and missing socket
+PASS phone center, ARM, code zeros, single acceptance, stale touch, USB consent, Wi-Fi, deny and revoke
+PASS wrong or missing device, wrong grants, late LIST, expired approval and superseded request
+PASS isolated legacy grants in either order, saved flag preserved, failure, back, stale touch, revoke
+PASS badge actions, overlay coordinates, isolated text input, private credential handling
+PASS all three native menu grids and header/footer paths with pixel-identical TFT frames, Back, USB, AI, Connect
+PASS browser removed, 27 launcher names mapped to distinct native TFT pages with live frame validation
+PASS Wi-Fi, QR, PIN, masking and reveal, local terminal takeover, SMB confirmation, stale AP layout, device controls
+PASS shared touch, audio, USB, AI, masked camera, printer confirmation, 10 terminal samples and explicit Run only
+PASS physical touch invalidation, page transition, stale frame expiry and one contact per displayed frame
+PASS 8 full RGB565 row chunks, diagnostic transition before capture and broker disconnect
+PASS private backlight datagrams 0/1, wrong owner, permissions, links and missing socket
+PASS phone center, ARM, code zeros, single acceptance, stale touch, USB consent, Wi-Fi, deny and revoke
+PASS wrong or missing device, wrong grants, late LIST, expired approval and superseded request
+PASS isolated legacy grants in either order, saved flag preserved, failure, back, stale touch, revoke
+PASS badge actions, overlay coordinates, isolated text input, private credential handling
+PASS all three native menu grids and header/footer paths with pixel-identical TFT frames, Back, USB, AI, Connect
+PASS browser removed, 27 launcher names mapped to distinct native TFT pages with live frame validation
+PASS Wi-Fi, QR, PIN, masking and reveal, local terminal takeover, SMB confirmation, stale AP layout, device controls
+PASS shared touch, audio, USB, AI, masked camera, printer confirmation, 10 terminal samples and explicit Run only
+PASS physical touch invalidation, page transition, stale frame expiry and one contact per displayed frame
+PASS 8 full RGB565 row chunks, diagnostic transition before capture and broker disconnect
+PASS apps: menu, Terminal, safe AI hints, authenticated share, USB shortcut, calendar, calculator and camera entry
+PASS apps: menu, Terminal, safe AI hints, authenticated share, USB shortcut, calendar, calculator and camera entry

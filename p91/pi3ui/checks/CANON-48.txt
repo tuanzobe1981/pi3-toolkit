@@ -1,0 +1,99 @@
+ĐỐI CHIẾU CANON CHO RASPBIAN TRIXIE ARMHF • 12/12/2026
+
+Đối chiếu 48 mã trong tools/canon-vn.json
+SHA-256 của danh sách lúc kiểm tra   71af81c8c659fadf69c41edfe0f6a63dcb0027c0653ae847bd618f8e4a092365
+
+Trong 4.305 mục của foomatic-db-compressed-ppds có 279 mục Canon và 172 giá trị MDL khác nhau. Không mã nào trong danh sách 48 máy khớp chính xác. Ví dụ, imageRunner 3300 và 6000 là các máy khác dòng LBP3300 và LBP6000. BJC-3000 cũng khác LBP3000.
+Trong 7.084 mục của openprinting-ppds có 46 mục Canon. Cả 46 giá trị MDL đã có trong Foomatic. Không mã nào khớp danh sách 48 máy. Gói printer-driver-foo2zjs-common có 98 mục, không có mục Canon.
+Dữ liệu libgutenprint-common có 1.253 khai báo Canon trong các tệp XML. Chỉ PIXMA G3010 khớp. ID bjc-PIXMA-G3010 được đánh dấu EXPERIMENTAL ở /usr/share/gutenprint/5.3/xml/printers/canon.xml, dòng 1249, tên model nội bộ 17001000. Gói này chỉ chứa dữ liệu. Ba chỉ mục main armhf đã kiểm tra đều thiếu hai gói thực thi printer-driver-gutenprint và libgutenprint9. Debian ghi trong changelog rằng họ ngừng dựng gói 32 bit từ bản -2. Mã nguồn bản -4 yêu cầu architecture-is-64-bit.
+Tình trạng trong bảng chỉ phản ánh dữ liệu của các gói nêu trên. Một số máy có thể in qua IPP hoặc dùng trình điều khiển riêng nếu chính thiết bị hỗ trợ. Chưa thử in trên máy thật.
+
+Cách đếm
+Đọc đầu ra list của từng trình cung cấp PPD trong gói đã giải nén. Đối chiếu chuỗi MDL và tên model XML, không phân biệt hoa thường, dấu nối, khoảng trắng hoặc tiền tố hãng. Chuẩn hóa imageRUNNER thành iR và xét riêng các mã ghép có dấu gạch chéo. Giữ tiền tố dòng, chữ số và hậu tố model. F là Foomatic, O là OpenPrinting, Z là foo2zjs. Số 0 nghĩa là không khớp chính xác.
+
+Model           F     O     Z  ID trong dữ liệu Gutenprint
+LBP2900         0     0     0  —
+LBP2900B        0     0     0  —
+LBP3300         0     0     0  —
+LBP3000         0     0     0  —
+LBP3010         0     0     0  —
+LBP3018         0     0     0  —
+LBP3050         0     0     0  —
+LBP6000         0     0     0  —
+LBP6200d        0     0     0  —
+LBP6030         0     0     0  —
+LBP6030w        0     0     0  —
+LBP6230dn       0     0     0  —
+LBP6030B        0     0     0  —
+LBP151dw        0     0     0  —
+LBP122dw        0     0     0  —
+LBP226dw        0     0     0  —
+LBP243dw        0     0     0  —
+LBP121dn        0     0     0  —
+LBP223dw        0     0     0  —
+LBP233dw        0     0     0  —
+LBP236dw        0     0     0  —
+LBP246dw        0     0     0  —
+MF3010          0     0     0  —
+MF241d          0     0     0  —
+MF244dw         0     0     0  —
+MF264dw         0     0     0  —
+MF272dw         0     0     0  —
+MF3010AE        0     0     0  —
+MF271dn         0     0     0  —
+MF275dw         0     0     0  —
+LBP621Cw        0     0     0  —
+LBP633Cdw       0     0     0  —
+MF657Cdw        0     0     0  —
+LBP631Cw        0     0     0  —
+MF664Cdw        0     0     0  —
+G1010           0     0     0  —
+G2010           0     0     0  —
+G3010           0     0     0  bjc-PIXMA-G3010 (EXPERIMENTAL)
+G3020           0     0     0  —
+G2020           0     0     0  —
+G3730           0     0     0  —
+G4770           0     0     0  —
+iR2006N         0     0     0  —
+iR2206N         0     0     0  —
+iR2425          0     0     0  —
+iR2625i         0     0     0  —
+iR2630i         0     0     0  —
+iR2925i         0     0     0  —
+
+Gói kết nối tùy chọn
+
+cups-backend-bjnp 2.0.3-5 armhf có trong Raspbian trixie main. Đây là thành phần chuyển dữ liệu qua giao thức BJNP cho máy Canon tương thích trên mạng. Gói này không cung cấp PPD, bộ chuyển đổi dữ liệu in hay hỗ trợ CAPT và UFR II. Không có căn cứ suy ra 48 model đều dùng được BJNP. Gói yêu cầu libc6 từ 2.34 và libcups2t64 từ 1.4.0. Kho đã kiểm tra cung cấp lần lượt 2.41-12+rpi1+deb13u2 và 2.4.10-3+deb13u2. Mục Recommends có printer-driver-gutenprint. Cần đối chiếu tình trạng thực tế bằng APT với --no-install-recommends. Kiểm tra ELF cho thấy ARM 32-bit EABI5, ARMv6 VFP hard-float và trình nạp /lib/ld-linux-armhf.so.3. Đã kiểm tra tĩnh, chưa cài và chưa chạy kết nối mạng.
+
+Nguồn xác minh
+
+Raspbian trixie main, InRelease ngày 12/12/2026, 10:27:07 UTC
+https://archive.raspbian.org/raspbian/dists/trixie/InRelease
+Đã xác minh chữ ký bằng sqv với raspbian-archive-keyring 20120528.4, khóa A0DA38D0D76E8B5D638872819165938D90FDDD2E
+SHA-256 main/binary-armhf/Packages.xz   1c5d8b20e936e89a2abdc3fe782a11730db67a1f75cdf7090bb7d2ba168718bd
+SHA-256 main/source/Sources.xz          1550bce3579085bd13daf9b42a6f27481d0fb0b5534d3e03a4adbac018753ae0
+
+Raspberry Pi trixie main, InRelease ngày 12/12/2026, 09:00:29 UTC
+https://archive.raspberrypi.com/debian/dists/trixie/InRelease
+Đã xác minh chữ ký bằng GnuPG với khóa CF8A1AF502A2AA2D763BAE7E82B129927FA3303E
+SHA-256 main/binary-armhf/Packages.gz   fd3420443314147f6b21a535133f847c90e7b211bb06807737f2936edcececed
+
+Debian trixie main, InRelease ngày 21/11/2026, 09:15:44 UTC
+https://deb.debian.org/debian/dists/trixie/InRelease
+Đã xác minh bằng sqv với debian-archive-keyring.
+SHA-256 main/binary-armhf/Packages.xz   d9a47ec60215279a132e7ec4d6cdfabcddd950a9f63b3bc540b61f6b612f7f18
+SHA-256 main/source/Sources.xz          b449439c113900c8607c1005f7a1ec0704d0f3b7376ba312b2150c79e4e4e06c
+https://deb.debian.org/debian/pool/main/g/gutenprint/gutenprint_5.3.4.20220624T01008808d602-4.dsc
+SHA-256   1398111f8a4be701387eb7320ed6995616ae4357f4262fb38bb80f77610f5003
+
+Tệp Raspbian đã kiểm tra
+https://archive.raspbian.org/raspbian/pool/main/c/cups-bjnp/cups-backend-bjnp_2.0.3-5_armhf.deb
+SHA-256   9aea396eaabc4e94b8a563ed141632c3a0de526e8341ac219bfbf5f0fe65ec8b
+https://archive.raspbian.org/raspbian/pool/main/f/foomatic-db/foomatic-db-compressed-ppds_20230202-1_all.deb
+SHA-256   8bb60b53e9008b51d715ed2e2edad803613697e2b63ca38def73436da049c79e
+https://archive.raspbian.org/raspbian/pool/main/g/gutenprint/libgutenprint-common_5.3.4.20220624T01008808d602-4_all.deb
+SHA-256   e40806ed6f2241a7c54b284d1d02d20dbce82edeea4538f1103373ff6a40db76
+https://archive.raspbian.org/raspbian/pool/main/f/foomatic-db/openprinting-ppds_20230202-1_all.deb
+SHA-256   ccf52c048883e132b9e2d3213cdaddef7e11154f8f0ff638ca78b552a2e39239
+https://archive.raspbian.org/raspbian/pool/main/f/foo2zjs/printer-driver-foo2zjs-common_20200505dfsg0-3_all.deb
+SHA-256   a47efebbc4fec397fb2a0a097e2b12bad6f557994dcfa8a18505cbc1d340cde4

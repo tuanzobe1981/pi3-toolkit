@@ -1,0 +1,10 @@
+RELEASE='09.1-R4'
+UI_PIN='b88e55dc2e55779ff1d30fae30db434303da8d469f8360c3d7b6b710e9fb15d3'
+PINS={
+  "android-unsigned.apk": "4940bd529816834abf1c5590856d4d7b726a105f2573ec045fca830d25ccb5e1",
+  "connect/api.py": "8209765c19f1809092ec2eb2b6d4a106c45c79b980adeb63b1ac3a3f461acb57",
+  "install.py": "05c6786ee29ba9110530b7b572e6dd5fce9694575c497c166dac1abe7f1aa814",
+  "observe.py": "3047a81931f254e815c5ba080e1e5710ab18c7805e8ab672553a93f6b241c06b",
+  "pi3ui/bin/pi-ui-native": "b88e55dc2e55779ff1d30fae30db434303da8d469f8360c3d7b6b710e9fb15d3",
+  "verify_local.py": "0f10e6ecf5ef0c2b77eb644ff233b31a374f6724a7f8523bf55d7f06b524884f"
+}

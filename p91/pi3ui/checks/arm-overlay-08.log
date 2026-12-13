@@ -1,0 +1,4 @@
+PASS simulated touch choices, presentation, approved brightness/IP edits and undo
+armhf 5/5 overlay screen files match native
+PASS simulated touch choices, presentation, approved brightness/IP edits and undo
+arm64 5/5 overlay screen files match native

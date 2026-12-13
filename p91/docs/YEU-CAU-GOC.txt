@@ -1,0 +1,780 @@
+YÊU CẦU NÂNG CẤP DỰ ÁN RASPBERRY PI 3 – HỆ THỐNG CÔNG CỤ KỸ THUẬT ĐA NĂNG VÀ ỨNG DỤNG PI CONNECT
+
+Hãy tiếp tục phát triển dự án Raspberry Pi 3 hiện tại trên cơ sở toàn bộ mã nguồn, giao diện, tài nguyên và các chức năng đã xây dựng trước đó.
+
+Đầu tiên hãy đọc lại toàn bộ cấu trúc dự án, tài liệu, lịch sử thay đổi và trạng thái triển khai hiện tại để nắm đầy đủ ngữ cảnh.
+
+Giữ nguyên các chức năng và giao diện đã hoàn thiện. Không tự ý xóa, thay thế hoặc viết lại toàn bộ dự án nếu chưa có lý do kỹ thuật cần thiết.
+
+Tiến hành triển khai mã nguồn thực tế, xây dựng ứng dụng, tích hợp, kiểm thử và sửa lỗi. Không dừng lại ở việc lập kế hoạch, viết tài liệu hoặc tạo giao diện mô phỏng.
+
+==================================================
+I. ĐỊNH HƯỚNG KIẾN TRÚC TỔNG THỂ
+==================================================
+
+Xây dựng Raspberry Pi 3 B+ thành một máy công cụ kỹ thuật đa năng có khả năng hoạt động độc lập, hỗ trợ kiểm tra camera, thiết bị mạng, thiết bị USB, máy in, quản lý dữ liệu, sửa chữa máy tính và sử dụng AI hỗ trợ kỹ thuật.
+
+Thông số phần cứng chính:
+
+- Raspberry Pi 3 B+.
+- RAM 1GB.
+- Hệ điều hành Linux hiện có của dự án.
+- Màn hình cảm ứng TFT 3.5 inch, độ phân giải 480x320.
+- Wi-Fi tích hợp.
+- Cổng Ethernet RJ45.
+- 4 cổng USB 2.0.
+- Có thể gắn thêm USB Wi-Fi, USB LAN, USB Hub và các thiết bị ngoại vi.
+- Có thể sử dụng nguồn pin di động.
+- Điện thoại Android đóng vai trò thiết bị phụ trợ và điều khiển từ xa.
+
+Không bổ sung nút vật lý hoặc đèn LED báo trạng thái riêng. Tất cả chức năng quản lý và kích hoạt kết nối được thực hiện bằng phần mềm trên màn hình Pi hoặc điện thoại.
+
+Thiết kế kiến trúc tách biệt giữa:
+
+1. Dịch vụ xử lý trung tâm trên Pi.
+2. Giao diện màn hình TFT 3.5 inch.
+3. Ứng dụng điện thoại Android.
+4. Dịch vụ quản lý kết nối mạng.
+5. Dịch vụ quản lý thiết bị ngoại vi.
+6. Dịch vụ quản lý tác vụ nền.
+7. Dịch vụ tích hợp AI.
+8. Các ứng dụng và công cụ kỹ thuật.
+
+Các thành phần sử dụng chung dữ liệu, trạng thái thiết bị và hệ thống xử lý nghiệp vụ.
+
+==================================================
+II. DUY TRÌ MÀN HÌNH TFT VÀ HỖ TRỢ HEADLESS
+==================================================
+
+Tiếp tục giữ nguyên màn hình TFT 3.5 inch và toàn bộ giao diện đã thiết kế.
+
+Hỗ trợ ba chế độ hoạt động:
+
+1. Chế độ độc lập
+
+- Pi hoạt động bằng màn hình TFT.
+- Không cần điện thoại.
+- Sử dụng đầy đủ các chức năng hiện có.
+
+2. Chế độ không màn hình – Headless
+
+- Pi vẫn khởi động bình thường khi không gắn TFT.
+- Các dịch vụ nền vẫn hoạt động.
+- Điện thoại đã ghép đôi có thể kết nối và điều khiển Pi.
+- Không phát sinh lỗi khiến hệ thống dừng khởi động do thiếu màn hình hoặc thiết bị cảm ứng.
+
+3. Chế độ hai màn hình
+
+- TFT và điện thoại cùng hoạt động.
+- Cho phép hiển thị cùng nội dung hoặc hai nội dung khác nhau.
+- Ví dụ TFT hiển thị thông tin camera và trạng thái mạng, điện thoại hiển thị video camera toàn màn hình.
+- Đồng bộ trạng thái và kết quả thao tác giữa hai giao diện.
+
+Bổ sung chức năng tắt, bật đèn nền TFT từ điện thoại nếu phần cứng hiện tại hỗ trợ.
+
+Tách biệt vòng đời của giao diện TFT khỏi dịch vụ xử lý trung tâm. Khi giao diện TFT gặp lỗi hoặc được khởi động lại, các tác vụ đang chạy trên Pi vẫn phải được duy trì.
+
+Đối với màn hình SPI qua GPIO, không giả định phần cứng hỗ trợ cắm nóng. Việc tháo và gắn màn hình phải thực hiện khi đã ngắt nguồn nếu chưa có mạch hỗ trợ cắm nóng phù hợp.
+
+==================================================
+III. XÂY DỰNG ỨNG DỤNG ANDROID PI CONNECT
+==================================================
+
+Xây dựng ứng dụng Android riêng có tên Pi Connect.
+
+Ứng dụng phải có mã nguồn đầy đủ, có khả năng build thành APK để cài đặt trực tiếp trên điện thoại Android.
+
+Ưu tiên ứng dụng Android native hoặc kiến trúc phù hợp để sử dụng đầy đủ kết nối mạng, USB, camera, micro, loa, chia sẻ tập tin và giải mã video phần cứng.
+
+Điện thoại thử nghiệm ưu tiên Samsung Galaxy A17, SM-A175F, RAM 8GB.
+
+Ứng dụng điện thoại phải có khả năng truy cập và điều khiển toàn bộ ứng dụng được hỗ trợ trên Pi.
+
+Yêu cầu giao diện:
+
+- Sử dụng tiếng Việt.
+- Giữ phong cách nhận diện và logo của dự án Pi hiện tại.
+- Tự thích ứng với nhiều kích thước màn hình.
+- Hỗ trợ giao diện dọc và ngang.
+- Tận dụng toàn bộ diện tích màn hình điện thoại.
+- Các nút bấm dễ thao tác bằng tay.
+- Hỗ trợ chế độ toàn màn hình.
+- Hỗ trợ bàn phím Android để nhập liệu.
+- Hỗ trợ thao tác cảm ứng, cuộn, kéo, phóng to, thu nhỏ.
+- Hiển thị trạng thái kết nối và thiết bị ngoại vi theo thời gian thực.
+- Cho phép quay lại ứng dụng đang sử dụng sau khi mất kết nối.
+
+Không chỉ phóng lớn giao diện 480x320 của TFT lên điện thoại.
+
+Xây dựng giao diện riêng tối ưu cho điện thoại, sử dụng chung hệ thống xử lý và API trên Pi.
+
+Đối với những ứng dụng Linux có giao diện đồ họa chưa thể điều khiển thông qua API, bổ sung giải pháp điều khiển màn hình từ xa như VNC hoặc phương thức tương đương có xác thực và mã hóa phù hợp.
+
+Điện thoại có thể cung cấp các tài nguyên sau cho Pi khi người dùng cấp quyền:
+
+- Màn hình.
+- Bàn phím.
+- Cảm ứng.
+- Micro.
+- Loa.
+- Camera.
+- Bộ nhớ và tập tin.
+- GPS khi cần thiết.
+- Khả năng giải mã video bằng phần cứng.
+- Thông báo và rung.
+
+==================================================
+IV. QUẢN LÝ KẾT NỐI ĐIỆN THOẠI
+==================================================
+
+Hỗ trợ ba phương thức kết nối.
+
+A. Kết nối thông qua mạng LAN có sẵn
+
+Đây là phương thức ưu tiên khi sử dụng tại công ty hoặc tại nhà.
+
+- Pi kết nối mạng bằng Ethernet hoặc Wi-Fi.
+- Điện thoại kết nối vào cùng mạng nội bộ.
+- Ứng dụng tự tìm các Pi thông qua cơ chế khám phá dịch vụ nội bộ như mDNS/DNS-SD.
+- Hỗ trợ nhập địa chỉ IP thủ công khi mạng không hỗ trợ khám phá tự động.
+- Không yêu cầu Pi phải phát Wi-Fi riêng.
+- Không phụ thuộc Internet hoặc máy chủ đám mây để điều khiển nội bộ.
+- Hỗ trợ quản lý nhiều Pi đã ghép đôi.
+
+B. Kết nối Wi-Fi trực tiếp
+
+Sử dụng khi mang Pi ra ngoài công trình.
+
+- Người dùng kích hoạt chế độ phát Wi-Fi trên giao diện Pi.
+- Wi-Fi tích hợp của Pi hoạt động ở chế độ Access Point.
+- Tên Wi-Fi mặc định có thể sử dụng PI3-TOOL kèm mã định danh riêng.
+- Cho phép thay đổi tên Wi-Fi và mật khẩu.
+- Pi tự cấp IP cho điện thoại thông qua DHCP.
+- Hiển thị mã QR kết nối Wi-Fi trên TFT.
+- Điện thoại có thể kết nối và điều khiển Pi khi không có Internet.
+- Ứng dụng Android phải duy trì kết nối nội bộ ngay cả khi điện thoại vẫn bật dữ liệu di động và Android thông báo Wi-Fi không có Internet.
+- Cho phép lưu chế độ hoạt động để khởi động lại Pi không cần màn hình khi đã được thiết lập trước.
+
+C. Kết nối bằng cáp USB
+
+- Sử dụng cáp dữ liệu USB-A sang USB-C.
+- Cắm điện thoại vào cổng USB host của Pi.
+- Nghiên cứu và triển khai Android Open Accessory – AOA nếu điện thoại tương thích.
+- Hỗ trợ USB Tethering làm phương án dự phòng khi phù hợp.
+- Hỗ trợ truyền dữ liệu, điều khiển và ghép đôi qua USB.
+- Không yêu cầu bật USB Debugging trong quá trình sử dụng thông thường.
+- Xử lý trường hợp cáp chỉ hỗ trợ sạc, thiếu quyền USB hoặc thiết bị không tương thích.
+
+Cho phép lựa chọn phương thức kết nối ưu tiên.
+
+Khi chuyển đổi giữa USB và Wi-Fi, cố gắng giữ nguyên phiên làm việc, ứng dụng đang mở và trạng thái tác vụ.
+
+Không thực hiện trùng lặp lệnh khi hai đường kết nối cùng tồn tại.
+
+==================================================
+V. GHÉP ĐÔI VÀ GHI NHỚ THIẾT BỊ
+==================================================
+
+Bổ sung ứng dụng Kết nối điện thoại trên giao diện TFT.
+
+Chức năng bao gồm:
+
+- Kết nối mạng nội bộ.
+- Phát Wi-Fi riêng.
+- Kết nối USB.
+- Ghép đôi thiết bị mới.
+- Danh sách thiết bị đã ghép đôi.
+- Quản lý quyền điều khiển.
+- Tự động kết nối lại.
+- Hủy ghép đôi.
+- Khôi phục cấu hình kết nối.
+
+Cho phép ghép đôi lần đầu bằng mạng nội bộ, Wi-Fi trực tiếp hoặc cáp USB.
+
+Khi điện thoại mới yêu cầu kết nối:
+
+- Hiển thị tên điện thoại.
+- Hiển thị địa chỉ IP nếu có.
+- Hiển thị phương thức kết nối.
+- Hiển thị mã xác nhận dùng một lần hoặc mã QR.
+- Có nút Chấp nhận và Từ chối trên TFT.
+- Có lựa chọn ghi nhớ thiết bị.
+- Có lựa chọn cho phép kết nối lại.
+
+Sau khi ghép đôi thành công:
+
+- Lưu khóa xác thực riêng cho từng thiết bị.
+- Không sử dụng địa chỉ IP làm định danh duy nhất.
+- Khi địa chỉ IP thay đổi vẫn có thể nhận diện.
+- Thiết bị đã được cấp quyền có thể tự xác thực lại.
+- Không bắt buộc phải gắn TFT trong những lần sử dụng tiếp theo.
+- Thiết bị bị thu hồi quyền phải mất khả năng kết nối lại.
+
+Sử dụng cơ chế mã hóa và xác thực phù hợp. Không cho phép điện thoại lạ truy cập chức năng điều khiển chỉ vì đang kết nối cùng mạng.
+
+==================================================
+VI. HỆ THỐNG QUẢN LÝ NHIỀU GIAO DIỆN MẠNG
+==================================================
+
+Đây là yêu cầu quan trọng khi sử dụng Pi ngoài công trình.
+
+Cho phép sử dụng đồng thời:
+
+1. Wi-Fi tích hợp của Pi làm trạm phát Wi-Fi để giữ kết nối với điện thoại.
+
+2. USB Wi-Fi làm thiết bị thu Internet từ mạng bên ngoài để Pi có thể sử dụng AI và các dịch vụ trực tuyến.
+
+3. Cổng Ethernet RJ45 kết nối trực tiếp camera IP, máy tính, router hoặc thiết bị mạng cần kiểm tra.
+
+4. USB LAN bổ sung khi cần nhiều cổng Ethernet.
+
+5. Các cổng USB còn lại sử dụng cho thiết bị ngoại vi.
+
+Ví dụ cấu hình hoạt động:
+
+- Wi-Fi tích hợp phát mạng 192.168.50.0/24.
+- USB Wi-Fi kết nối Internet qua mạng 192.168.1.0/24.
+- Ethernet kết nối camera thuộc mạng 192.168.10.0/24.
+
+Đây chỉ là ví dụ. Phần mềm phải tự nhận diện cấu hình thực tế và xử lý xung đột dải IP.
+
+Yêu cầu kỹ thuật:
+
+- Nhận diện Wi-Fi tích hợp và USB Wi-Fi theo thông tin phần cứng.
+- Không phụ thuộc cứng vào tên wlan0, wlan1, eth0.
+- Tự nhận diện khi cắm hoặc rút USB Wi-Fi.
+- Cho phép tìm kiếm và lựa chọn mạng Wi-Fi từ giao diện Pi và điện thoại.
+- Ghi nhớ mạng đã kết nối.
+- Cấu hình đường định tuyến phù hợp cho từng giao diện.
+- USB Wi-Fi đóng vai trò đường ra Internet khi sử dụng chế độ công trình.
+- Ethernet kết nối camera không được tự ý chiếm đường Internet.
+- Không để việc thay đổi địa chỉ IP camera làm mất kết nối điện thoại.
+- Không tự động mở đường truy cập từ Internet vào camera và các thiết bị kỹ thuật.
+- Không tự động nối cầu các mạng độc lập với nhau.
+- Cho phép bật chia sẻ Internet cho điện thoại bằng một tùy chọn riêng.
+- Có cơ chế khôi phục cấu hình mạng khi thay đổi thất bại.
+- Không tự ý ngắt kết nối SSH hoặc kết nối quản trị đang sử dụng để triển khai.
+
+Khi rút USB Wi-Fi hoặc mất Internet:
+
+- Điện thoại vẫn điều khiển Pi bình thường.
+- Camera vẫn xem được trong mạng nội bộ.
+- Các công cụ ngoại tuyến vẫn hoạt động.
+- Dịch vụ AI trực tuyến báo mất kết nối.
+- Khi Internet được khôi phục, dịch vụ AI tự kết nối lại.
+
+==================================================
+VII. TRUNG TÂM QUẢN LÝ THIẾT BỊ USB
+==================================================
+
+Bổ sung ứng dụng Quản lý thiết bị tương tự Device Manager trên Windows.
+
+Toàn bộ cổng USB của Pi phải sử dụng linh hoạt như máy tính thông thường.
+
+Hỗ trợ tự động phát hiện thiết bị khi cắm vào hoặc rút ra bằng cơ chế sự kiện thiết bị của Linux như udev.
+
+Đọc và hiển thị:
+
+- Tên thiết bị.
+- Hãng sản xuất.
+- Model.
+- VID và PID.
+- Số serial nếu có.
+- Loại thiết bị.
+- Cổng kết nối.
+- Driver hiện tại.
+- Tình trạng hoạt động.
+- Thông tin lỗi.
+- Ứng dụng phù hợp để mở.
+
+Các nhóm thiết bị cần hỗ trợ:
+
+- USB lưu trữ.
+- HDD và SSD di động.
+- Đầu đọc thẻ nhớ.
+- Máy in.
+- Máy quét tài liệu.
+- USB Wi-Fi.
+- USB Ethernet.
+- Webcam USB.
+- Micro USB.
+- Card âm thanh USB.
+- Bàn phím và chuột.
+- Điện thoại Android.
+- USB UART.
+- USB RS232.
+- USB RS485.
+- ESP32.
+- Arduino.
+- Máy đọc mã vạch.
+- USB Hub.
+- Các thiết bị USB khác có driver Linux tương thích.
+
+Khi phát hiện thiết bị:
+
+- Hiển thị thông báo nhỏ trên TFT.
+- Hiển thị biểu tượng tương ứng trên thanh trạng thái.
+- Đồng bộ thông báo đến điện thoại đang kết nối.
+- Cho phép mở trực tiếp ứng dụng xử lý thiết bị.
+- Cập nhật ngay khi thiết bị bị rút ra.
+- Nếu chưa hỗ trợ, hiển thị chính xác nguyên nhân hoặc trạng thái chưa xác định.
+- Không tự động thực thi chương trình chứa trên USB.
+
+Kiểm tra và lưu ý giới hạn nguồn điện của Pi 3 khi sử dụng nhiều thiết bị USB đồng thời. Hỗ trợ nhận diện USB Hub có nguồn ngoài nếu hệ thống cung cấp thông tin.
+
+==================================================
+VIII. QUẢN LÝ TẬP TIN VÀ CHIA SẺ DỮ LIỆU
+==================================================
+
+Nâng cấp ứng dụng quản lý tập tin hiện tại để hỗ trợ đồng thời:
+
+- Bộ nhớ điện thoại được người dùng cấp quyền.
+- Bộ nhớ Raspberry Pi.
+- USB lưu trữ.
+- HDD, SSD.
+- Thẻ nhớ.
+- Thư mục mạng SMB.
+- NAS.
+- Google Drive đã tích hợp trong dự án.
+
+Cho phép truyền dữ liệu hai chiều giữa các nguồn trên theo quyền truy cập được cấp.
+
+Ví dụ:
+
+- Điện thoại sang Pi.
+- Điện thoại sang USB cắm trên Pi.
+- USB cắm trên Pi sang điện thoại.
+- USB sang USB.
+- USB sang thư mục mạng Windows.
+- Google Drive sang USB.
+- Máy tính trong mạng LAN sang USB.
+- Điện thoại sang thư mục mạng thông qua Pi.
+
+Chức năng:
+
+- Duyệt thư mục.
+- Xem trước tập tin.
+- Chọn nhiều tập tin.
+- Sao chép, cắt, dán.
+- Đổi tên.
+- Tạo thư mục.
+- Xóa có xác nhận.
+- Nén và giải nén.
+- Tìm kiếm.
+- Xem dung lượng ổ đĩa.
+- Hiển thị tiến trình.
+- Hiển thị tốc độ truyền.
+- Hiển thị thời gian còn lại.
+- Tạm dừng, hủy và tiếp tục nếu giao thức hỗ trợ.
+- Xử lý tập tin trùng tên.
+- Kiểm tra tính toàn vẹn dữ liệu khi cần.
+- Ngắt kết nối ổ USB an toàn.
+- Chia sẻ thư mục qua SMB khi người dùng bật.
+
+Tích hợp Android Share để từ ứng dụng bất kỳ trên điện thoại, người dùng có thể chọn Chia sẻ → Pi Connect rồi chọn nơi lưu trên Pi, USB hoặc thư mục mạng.
+
+Hỗ trợ truyền tập tin lớn theo luồng, không tải toàn bộ tập tin vào RAM.
+
+Các tác vụ sao chép giữa hai thiết bị do Pi trực tiếp quản lý phải tiếp tục chạy khi điện thoại tắt màn hình hoặc ngắt kết nối.
+
+Với tác vụ có nguồn dữ liệu nằm trên điện thoại, phải xử lý đúng trạng thái gián đoạn và tiếp tục khi có thể.
+
+==================================================
+IX. BỔ SUNG ỨNG DỤNG MÁY IN VÀ MÁY QUÉT
+==================================================
+
+Tích hợp CUPS để quản lý máy in USB và máy in mạng.
+
+Tích hợp SANE hoặc giải pháp tương thích để hỗ trợ máy quét tài liệu.
+
+Khi cắm máy in vào Pi:
+
+- Tự phát hiện máy in.
+- Nhận diện hãng và model.
+- Kiểm tra driver tương thích với kiến trúc ARM.
+- Hỗ trợ cấu hình driver phù hợp từ nguồn tin cậy.
+- Hiển thị trạng thái máy in.
+- In trang kiểm tra.
+- In PDF và hình ảnh.
+- Chọn số lượng bản in.
+- Chọn khổ giấy.
+- Chọn in màu, trắng đen, hai mặt khi thiết bị hỗ trợ.
+- Quản lý hàng đợi.
+- Hủy tác vụ in.
+- Đọc lỗi máy in khi thiết bị hỗ trợ.
+- Chia sẻ máy in qua mạng nội bộ khi được kích hoạt.
+- Hỗ trợ AI phân tích lỗi dựa trên thông tin thực tế.
+
+Cho phép chọn tập tin từ điện thoại và gửi trực tiếp đến máy in đang cắm vào Pi.
+
+Đối với máy quét:
+
+- Quét tài liệu.
+- Chọn chất lượng.
+- Lưu JPG, PNG hoặc PDF.
+- Chuyển tài liệu về điện thoại.
+- Lưu vào USB hoặc thư mục mạng.
+
+Không báo thiết bị đã hoạt động nếu chỉ mới nhận diện USB nhưng chưa có driver hoặc chưa giao tiếp thành công.
+
+==================================================
+X. NÂNG CẤP ỨNG DỤNG CAMERA IP
+==================================================
+
+Tiếp tục phát triển ứng dụng camera hiện có.
+
+Khi cắm camera trực tiếp vào mạng LAN của Pi thông qua nguồn PoE phù hợp:
+
+- Phát hiện trạng thái kết nối vật lý.
+- Hiển thị biểu tượng camera trên thanh trạng thái khi đã nhận diện được camera.
+- Hỗ trợ tìm camera bằng các giao thức khám phá thiết bị hợp lệ như ONVIF WS-Discovery và công cụ chính hãng tương thích.
+- Hỗ trợ chẩn đoán camera đã cấu hình IP trước đó nhưng người dùng quên địa chỉ.
+- Cho phép nhập địa chỉ IP thủ công.
+- Hỗ trợ cấu hình địa chỉ IP tạm thời trên giao diện Ethernet của Pi khi cần.
+- Không tự ý thay đổi IP hoặc đặt lại cấu hình camera.
+- Cho phép đăng nhập bằng tài khoản camera do người dùng cung cấp.
+- Hỗ trợ ghi nhớ thông tin đăng nhập an toàn.
+
+Chức năng trên điện thoại:
+
+- Xem video trực tiếp.
+- Hiển thị toàn màn hình.
+- Xoay dọc và ngang.
+- Lựa chọn luồng chính và luồng phụ.
+- Phóng to hình ảnh.
+- Hiển thị lưới căn chỉnh góc.
+- Hiển thị đường tâm.
+- Kiểm tra điểm mù.
+- Chụp ảnh.
+- Lưu ảnh trước và sau khi hiệu chỉnh.
+- Hiển thị FPS, độ phân giải, bitrate và codec khi có thông tin.
+- Điều chỉnh độ sáng, tương phản, WDR và hồng ngoại nếu hỗ trợ.
+- Zoom quang học, lấy nét khi camera có motor.
+- Điều khiển quay trái, phải, lên, xuống khi camera hỗ trợ PTZ.
+- Tự kết nối lại khi luồng video gián đoạn.
+
+Ưu tiên truyền luồng video theo phương pháp không cần mã hóa lại trên Pi. Tận dụng khả năng giải mã video phần cứng của điện thoại.
+
+Nghiên cứu RTSP, WebRTC hoặc giải pháp phù hợp để có độ trễ thấp phục vụ căn chỉnh góc camera.
+
+Tối ưu cho Raspberry Pi 3 RAM 1GB.
+
+Mục tiêu thực tế là người dùng có thể kết nối Pi với camera tại công trình, sau đó đứng dưới đất sử dụng điện thoại qua Wi-Fi để xem hình ảnh, kiểm tra vùng quan sát và điều chỉnh những thông số camera hỗ trợ từ xa.
+
+==================================================
+XI. TÍCH HỢP AI HỖ TRỢ KỸ THUẬT
+==================================================
+
+Tích hợp AI vào toàn bộ hệ thống công cụ hiện có của Pi.
+
+AI có khả năng tiếp nhận yêu cầu từ:
+
+- Bàn phím trên điện thoại.
+- Giọng nói thông qua micro điện thoại.
+- Giao diện trên Pi.
+- Hình ảnh được người dùng chọn hoặc chụp bằng điện thoại.
+- Thông tin chẩn đoán thực tế từ các công cụ trên Pi.
+
+Điện thoại đảm nhiệm:
+
+- Nhập văn bản.
+- Thu âm.
+- Chụp ảnh.
+- Hiển thị kết quả.
+- Phát câu trả lời bằng giọng nói.
+- Hiển thị tiến trình thực hiện công việc.
+
+Pi đảm nhiệm:
+
+- Quản lý ngữ cảnh.
+- Phát hiện thiết bị.
+- Thu thập thông tin chẩn đoán.
+- Quản lý công cụ.
+- Kết nối API AI.
+- Thực thi tác vụ đã được cấp quyền.
+- Kiểm tra kết quả.
+- Lưu nhật ký và lịch sử xử lý.
+
+Sử dụng API AI đã cấu hình hoặc xây dựng trang cài đặt nhà cung cấp API, endpoint, model và API key.
+
+Không ghi cứng API key vào mã nguồn hoặc APK.
+
+AI phải có khả năng hiểu thiết bị nào người dùng đang thao tác và sử dụng đúng công cụ tương ứng.
+
+Ví dụ yêu cầu bằng giọng nói hoặc văn bản:
+
+- Kiểm tra camera đang cắm vào cổng LAN.
+- Mở hình ảnh camera toàn màn hình.
+- Kiểm tra nguyên nhân hình ảnh camera bị giật.
+- Kiểm tra máy in vừa cắm vào.
+- In thử một trang.
+- Kiểm tra dung lượng USB.
+- Sao chép thư mục Driver từ điện thoại sang USB.
+- Kiểm tra tình trạng kết nối Internet.
+- Kiểm tra ESP32 đang sử dụng cổng Serial nào.
+- Mở Serial Monitor.
+- Phân tích thông báo lỗi trong hình ảnh vừa chụp.
+
+AI phải trả kết quả dựa trên dữ liệu thực tế do công cụ cung cấp.
+
+Không bịa kết quả, không báo thành công khi chưa xác minh.
+
+Không gửi mật khẩu, khóa riêng, API key hoặc dữ liệu không cần thiết của người dùng đến nhà cung cấp AI.
+
+Các thao tác có nguy cơ mất dữ liệu, thay đổi cấu hình quan trọng hoặc gây gián đoạn phải có cơ chế xác nhận và khôi phục phù hợp.
+
+Khi gặp lỗi:
+
+- Ghi nhận nguyên nhân và các bước đã thực hiện.
+- Không lặp đi lặp lại một phương pháp không có hiệu quả.
+- Thay đổi hướng chẩn đoán khi có bằng chứng phù hợp.
+- Giữ ngữ cảnh công việc.
+- Báo rõ phần đã hoàn thành và phần còn vướng mắc.
+- Có thể lưu lại những quy trình xử lý thành công để sử dụng cho các trường hợp tương tự sau này.
+
+Khi không có Internet, các công cụ nội bộ vẫn phải hoạt động bình thường.
+
+==================================================
+XII. TRUNG TÂM KẾT NỐI VÀ THANH TRẠNG THÁI
+==================================================
+
+Bổ sung ứng dụng Trung tâm kết nối trên cả Pi và điện thoại.
+
+Quản lý:
+
+- Điện thoại đã kết nối.
+- Wi-Fi tích hợp.
+- Wi-Fi đang phát.
+- USB Wi-Fi.
+- Ethernet.
+- USB LAN.
+- Internet.
+- Camera IP.
+- Máy in.
+- Thiết bị USB.
+- Màn hình TFT.
+- Dịch vụ AI.
+- Các tác vụ đang chạy.
+
+Bổ sung biểu tượng phù hợp trên thanh trạng thái phía trên cùng của màn hình Pi.
+
+Chỉ hiển thị các biểu tượng cần thiết theo trạng thái thực tế, tránh làm chật màn hình 480x320.
+
+Khi chạm vào biểu tượng sẽ mở nhanh chức năng liên quan.
+
+Ví dụ:
+
+- Cắm USB lưu trữ thì hiện biểu tượng USB.
+- Phát hiện camera thì hiện biểu tượng camera.
+- Điện thoại kết nối thì hiện biểu tượng điện thoại.
+- Máy in được nhận diện thì hiện biểu tượng máy in.
+- USB Wi-Fi có Internet thì cập nhật trạng thái mạng.
+- Thiết bị bị rút ra thì biểu tượng tự biến mất hoặc chuyển trạng thái phù hợp.
+
+Không tạo đèn LED phần cứng. Sử dụng biểu tượng và thông báo trên giao diện.
+
+==================================================
+XIII. GIỮ NGUYÊN VÀ ĐỒNG BỘ CÁC ỨNG DỤNG CŨ
+==================================================
+
+Rà soát toàn bộ các chức năng đã phát triển và đưa chúng vào hệ thống điều khiển từ điện thoại.
+
+Bao gồm những ứng dụng đã có hoặc đã được yêu cầu trước đây:
+
+- Màn hình chính.
+- Đồng hồ.
+- Lịch dương.
+- Lịch âm.
+- Thời tiết.
+- Máy tính cầm tay.
+- Trình duyệt web.
+- Quản lý tập tin.
+- Google Drive.
+- Thư mục mạng SMB.
+- Terminal.
+- SSH.
+- Camera IP.
+- Công cụ kiểm tra mạng.
+- Công cụ quản lý hệ thống.
+- Công cụ chẩn đoán.
+- AI hỗ trợ.
+- Cài đặt.
+- Các ứng dụng khác có trong mã nguồn hiện tại.
+
+Không làm mất các chức năng cũ khi nâng cấp.
+
+Khi mở ứng dụng từ điện thoại, phải kết nối đến đúng dữ liệu và tác vụ trên Pi.
+
+Tận dụng màn hình điện thoại để hiển thị nhiều thông tin hơn, hỗ trợ nhập liệu thuận tiện hơn và cải thiện khả năng thao tác.
+
+==================================================
+XIV. QUẢN LÝ TÁC VỤ NỀN
+==================================================
+
+Xây dựng hệ thống quản lý tác vụ chạy độc lập với giao diện.
+
+Mỗi tác vụ cần có:
+
+- Mã định danh.
+- Tên tác vụ.
+- Thiết bị liên quan.
+- Thời gian bắt đầu.
+- Trạng thái.
+- Tiến độ.
+- Nhật ký.
+- Kết quả.
+- Thông tin lỗi nếu có.
+- Khả năng hủy hoặc thử lại khi phù hợp.
+
+Ví dụ người dùng giao Pi sao chép dữ liệu từ ổ USB sang thư mục mạng, sau đó tắt điện thoại.
+
+Pi vẫn phải tiếp tục sao chép nếu nguồn và đích còn kết nối.
+
+Khi điện thoại kết nối lại, hiển thị tiến độ thực tế và kết quả.
+
+Không tạo lại tác vụ đang chạy chỉ vì giao diện kết nối lại.
+
+==================================================
+XV. TỐI ƯU HIỆU NĂNG RASPBERRY PI 3
+==================================================
+
+Phần cứng chỉ có RAM 1GB nên bắt buộc chú trọng hiệu năng.
+
+- Hạn chế dịch vụ chạy nền không cần thiết.
+- Chỉ khởi động các thành phần nặng khi được sử dụng.
+- Không tải toàn bộ tập tin lớn vào RAM.
+- Không chạy đồng thời nhiều bộ giải mã video nếu không cần.
+- Ưu tiên giải mã video trên điện thoại.
+- Ưu tiên chuyển tiếp luồng video thay vì chuyển mã.
+- Tránh vòng lặp kiểm tra liên tục gây tăng CPU.
+- Sử dụng cơ chế sự kiện cho USB và mạng.
+- Giới hạn kích thước nhật ký.
+- Theo dõi CPU, RAM, nhiệt độ và tình trạng nguồn điện.
+- Có cơ chế giải phóng tài nguyên khi đóng ứng dụng.
+- Không để một ứng dụng bị lỗi làm dừng toàn bộ hệ thống.
+- Sử dụng dịch vụ systemd hoặc cơ chế tương đương để quản lý dịch vụ nền.
+- Tối ưu thời gian khởi động.
+- Đảm bảo hoạt động ổn định lâu dài.
+
+==================================================
+XVI. KỊCH BẢN KIỂM THỬ BẮT BUỘC
+==================================================
+
+Sau khi triển khai phải thực hiện kiểm thử các trường hợp sau.
+
+1. Khởi động Pi có màn hình TFT.
+2. Khởi động Pi không có màn hình TFT.
+3. Điều khiển Pi khi chỉ có TFT.
+4. Điều khiển Pi khi chỉ có điện thoại.
+5. Sử dụng đồng thời hai màn hình.
+6. Ghép đôi lần đầu qua mạng LAN.
+7. Ghép đôi lần đầu qua Wi-Fi trực tiếp.
+8. Ghép đôi qua USB khi phần cứng hỗ trợ.
+9. Khởi động lại và tự nhận diện điện thoại đã lưu.
+10. Thay đổi địa chỉ IP nhưng vẫn nhận diện đúng thiết bị.
+11. Chuyển đổi USB và Wi-Fi.
+12. Điện thoại kết nối Wi-Fi Pi không có Internet.
+13. Pi phát Wi-Fi và đồng thời thu Internet bằng USB Wi-Fi.
+14. Cắm camera vào Ethernet khi Wi-Fi đang hoạt động.
+15. Rút USB Wi-Fi khi đang xem camera.
+16. Cắm lại USB Wi-Fi và khôi phục dịch vụ AI.
+17. Thử trường hợp mạng bị trùng dải IP.
+18. Cắm và rút USB lưu trữ.
+19. Sao chép tập tin lớn giữa điện thoại và USB.
+20. Sao chép dữ liệu giữa USB và mạng SMB.
+21. Kiểm tra máy in USB và in trang thử nếu có thiết bị.
+22. Kiểm tra webcam, Serial và các thiết bị USB có sẵn.
+23. Thử điều khiển AI bằng văn bản.
+24. Thử điều khiển AI bằng giọng nói tiếng Việt.
+25. Ngắt điện thoại khi Pi đang thực hiện tác vụ nền.
+26. Kết nối lại và khôi phục trạng thái chính xác.
+27. Kiểm tra thiết bị chưa ghép đôi không thể điều khiển Pi.
+28. Kiểm tra việc thu hồi quyền thiết bị đã ghép đôi.
+29. Kiểm tra toàn bộ các chức năng cũ sau khi nâng cấp.
+30. Chạy thử liên tục tối thiểu 30 phút với nhiều chức năng đồng thời, ghi nhận CPU, RAM, nhiệt độ, độ trễ video, tình trạng nguồn và số lần mất kết nối khi có phần cứng thực tế.
+
+Phân biệt rõ kiểm thử tự động, kiểm thử mô phỏng và kiểm thử trên phần cứng thật.
+
+Nếu môi trường hiện tại thiếu Pi, điện thoại, camera, máy in hoặc thiết bị cụ thể, tiếp tục hoàn thiện mã nguồn, build, kiểm thử tự động và các phần độc lập có thể thực hiện.
+
+Không giả lập kết quả rồi kết luận phần cứng đã hoạt động.
+
+==================================================
+XVII. YÊU CẦU TRIỂN KHAI VÀ BÀN GIAO
+==================================================
+
+Chủ động tổ chức công việc theo thứ tự phụ thuộc kỹ thuật.
+
+Ưu tiên triển khai:
+
+Giai đoạn 1:
+- Phân tích mã nguồn hiện tại.
+- Sao lưu và tạo điểm khôi phục.
+- Tách dịch vụ xử lý nền khỏi giao diện TFT.
+- Hỗ trợ hoạt động không màn hình.
+
+Giai đoạn 2:
+- Quản lý nhiều giao diện mạng.
+- Kết nối LAN, Wi-Fi trực tiếp và USB.
+- Ghép đôi và xác thực thiết bị.
+
+Giai đoạn 3:
+- Xây dựng ứng dụng Android Pi Connect.
+- Đồng bộ giao diện và trạng thái.
+- Điều khiển các ứng dụng hiện có.
+
+Giai đoạn 4:
+- Quản lý thiết bị USB.
+- Chia sẻ tập tin.
+- Máy in và máy quét.
+- Nâng cấp chức năng camera.
+
+Giai đoạn 5:
+- Tích hợp AI.
+- Nhập văn bản, giọng nói và hình ảnh.
+- Kết nối AI với các công cụ thực tế.
+- Tối ưu hiệu năng và kiểm thử toàn hệ thống.
+
+Mỗi giai đoạn cần cập nhật tiến độ và kết quả thực tế. Sau khi hoàn thành một giai đoạn, chủ động chuyển sang giai đoạn tiếp theo nếu không có trở ngại cần người dùng quyết định.
+
+Bàn giao đầy đủ:
+
+- Mã nguồn Pi đã nâng cấp.
+- Mã nguồn ứng dụng Android Pi Connect.
+- File APK cài đặt nếu môi trường build cho phép.
+- Script cài đặt và cập nhật trên Pi.
+- Script cấu hình dịch vụ tự khởi động.
+- Cơ chế sao lưu và khôi phục phiên bản.
+- Tài liệu cấu trúc hệ thống.
+- Tài liệu API và giao thức kết nối.
+- Hướng dẫn ghép đôi điện thoại.
+- Hướng dẫn sử dụng ngoài công trình.
+- Báo cáo kiểm thử.
+- Danh sách chức năng đã hoàn thành.
+- Danh sách chức năng chưa thể xác minh trên phần cứng thật.
+- Nhật ký thay đổi mã nguồn.
+- Gói mã nguồn hoàn chỉnh có thể tiếp tục phát triển lâu dài.
+
+Nếu dự án hiện tại đã có kho Git hoặc thư mục đồng bộ trên Google Drive thì tiếp tục sử dụng đúng cấu trúc và quy trình lưu trữ đã thiết lập, tránh tạo nhiều phiên bản dự án rời rạc.
+
+==================================================
+NGUYÊN TẮC CUỐI CÙNG
+==================================================
+
+Raspberry Pi là trung tâm xử lý.
+
+Điện thoại là thiết bị phụ trợ đa chức năng, có thể thay thế màn hình, bàn phím, chuột, micro, loa và cung cấp thêm các tài nguyên khi được cấp quyền.
+
+Màn hình TFT 3.5 inch vẫn được giữ nguyên để Pi có thể sử dụng độc lập.
+
+Thiết bị ngoại vi được cắm trực tiếp vào Pi. Người dùng có thể thao tác trên màn hình Pi hoặc điện thoại.
+
+Khi ở công ty, ưu tiên giao tiếp qua mạng LAN có sẵn.
+
+Khi ra công trình, Wi-Fi tích hợp của Pi giữ kết nối điện thoại, USB Wi-Fi thu Internet, Ethernet kết nối thiết bị cần kiểm tra và các cổng USB còn lại phục vụ thiết bị ngoại vi.
+
+AI sử dụng dữ liệu và công cụ thực tế để hỗ trợ người dùng.
+
+Mục tiêu cuối cùng là xây dựng một bộ công cụ kỹ thuật di động, nhỏ gọn, hoạt động độc lập, có khả năng mở rộng lâu dài và sử dụng thuận tiện trong công việc thực tế.
+
+Hãy bắt đầu kiểm tra dự án hiện tại và triển khai ngay.

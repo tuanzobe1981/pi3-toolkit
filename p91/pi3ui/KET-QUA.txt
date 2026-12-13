@@ -1,0 +1,20 @@
+PI 3B+ • TFT 480 × 320 • BẢN 08 • 12/12/2026
+
+Phạm vi đã xác minh trên máy phát triển
+
+• 43 nhóm đạt trong tools/test-all.sh, bao gồm 370 ca Python và các chương trình kiểm tra C++/hệ thống. Các nhóm sử dụng thiết bị giả lập, thư mục tạm, dịch vụ giả và kết nối cục bộ. Xem checks/kiem-thu-08.log.
+• 14 mục ứng dụng, gồm IP Scanner và AI Core. 91 ảnh 480 × 320 do bản dựng gốc xuất ra khớp từng điểm ảnh với bản ARMhf và ARM64 qua QEMU. Xem checks/arm-08.log. Không gửi kèm tệp giao diện dựng chéo.
+• AddressSanitizer và UndefinedBehaviorSanitizer đã chạy tự kiểm tra và xuất giao diện. Không bật kiểm tra rò rỉ bộ nhớ trong môi trường này.
+• Bản HTML dùng ảnh màn hình và dữ liệu mẫu. 463 vùng chạm gốc, 99 màn hình, 13 kích thước hiển thị, 11 tình huống cắm thiết bị. Đã thử đếm đủ 60 giây, chuyển trang, hủy, thay lựa chọn và bỏ qua thời gian chờ ở bản xem thử. Xem checks/mo-phong-dien-thoai-08.log.
+• 80 màn hình mẫu trên HTML có nút AI. Kiểm tra 240 lựa chọn, hủy giữa lúc đang gõ, chỉnh sửa, duyệt và hoàn tác. Ảnh xem trước HTML dùng dữ liệu mô phỏng và ba lựa chọn. TFT thật được thiết kế để đưa ra tối đa sáu lựa chọn.
+• Tách riêng 27 loại màn hình C++ và 23 loại có trợ lý ở góc phải, kiểm tra từng loại với AI Core bằng thông điệp đã ghi từ C++ và phát lại cho dịch vụ cục bộ. Bảy ảnh previews/assist-*.png là ảnh xuất từ bộ thử cửa sổ trợ lý. Ngoài 91 ảnh cơ sở, 5 ảnh của lớp trợ lý và thao tác duyệt, hoàn tác đã được thử riêng trên QEMU ARMhf và ARM64, khớp từng điểm ảnh với bản gốc. Xem checks/arm-overlay-08.log và tools/arm-overlay.cpp. Cửa sổ này cũng được kiểm thử riêng bằng ASan và UBSan.
+• 59 ca Python cho AI. Có mô phỏng gói tin nội bộ, OpenAI, mất mạng, lọc model, chọn ngoại tuyến, đề xuất bị thay đổi, hủy giữa lúc phân giải tên miền, hết hạn, chống lặp lại quy tắc thất bại, thử có duyệt, sao lưu, xác minh và hoàn tác. Tách các ca đọc, sửa giá trị, gợi ý tên tệp, điền địa chỉ, chuyển màn hình và từ chối dữ liệu cũ ở phía C++.
+• Đã xác nhận tại mốc 59.999 ms vẫn chờ, 60.000 ms mới cho phép chuyển ứng dụng. Trên thiết bị, thời điểm hiển thị phụ thuộc chu kỳ đọc USB, tín hiệu LAN, tải máy và lần vẽ tiếp theo. Màn hình chính đang rảnh mới có hẹn tắt.
+• Mô phỏng USB chuẩn, Canon lớp FF có thông tin nhận dạng, cắm lại cùng cổng, nhiều thiết bị, thông tin sai hoặc thiếu, thiết bị lưu trữ, Ethernet, Wi-Fi, video, âm thanh và các lớp khác. Đối chiếu danh tính trước và sau khi đọc. Không tự gắn ổ, không sửa mạng hoặc cài driver do thiết bị gửi.
+• Mô phỏng LAN gồm thiếu IPv4, nhiều máy, gateway, bản ghi cũ, hồ sơ trùng, sai MAC, sai IP camera, thiếu cổng hoặc thay thiết bị. IP Scanner chỉ dùng dữ liệu mạng cục bộ và hồ sơ quản trị. Không có chức năng quét cổng diện rộng. Cổng đã khai báo trong hồ sơ chưa xác nhận tình trạng hiện tại.
+• Nút lún khi giữ và phục hồi khi thả hoặc kéo ra ngoài. Ảnh QT có viền sáng, ba cảnh thiên nhiên có 40 khung hình riêng mỗi cảnh. Đã thử phát, xem toàn màn hình, đặt nền, đọc lại tùy chọn và tắt màn hình.
+• Đối chiếu 48 mẫu Canon với dữ liệu PPD. Bộ lọc CAPT cộng đồng cho ARMhf đã qua 7 tình huống giả lập. Danh sách PPD và phạm vi hỗ trợ trong drivers/capt/README.md. Xem drivers/capt/test-results.log và checks/CANON-48.txt.
+
+Cần kiểm tra thực tế
+
+Chưa triển khai bản 08 trên Pi thật. Chưa sử dụng khóa thật hoặc gọi API OpenAI. Chưa kiểm tra hạn mức hay các mô hình mà tài khoản thực sự dùng được. Chưa xác nhận độ ổn định nguồn, nhiệt độ, tốc độ SPI, màu TFT, độ nhạy cảm ứng, quản lý Wi-Fi, âm thanh, phiên SSH, giao tiếp đầu cuối hoặc nhận diện thiết bị và in giấy trên phần cứng thực. Dữ liệu mẫu không xác nhận hãng hay trạng thái của thiết bị trong mạng của người dùng. Phiên bản 06 và hồ sơ cá nhân trên Pi vẫn cần đối chiếu khi triển khai. Hãy dùng đúng bộ lệnh 00-LENH-CODEX-PI3-08.txt.

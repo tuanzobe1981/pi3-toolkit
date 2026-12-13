@@ -1,0 +1,15 @@
+[Unit]
+Description=Mark Pi 3 multi-user boot milestone for the local display
+DefaultDependencies=no
+After=multi-user.target
+Requisite=multi-user.target
+Before=shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/touch /run/pi3ui-boot-ready
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

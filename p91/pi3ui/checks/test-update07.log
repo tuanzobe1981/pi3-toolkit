@@ -1,0 +1,18 @@
+test_automatic_rollback_after_failed_postcheck (__main__.Transaction.test_automatic_rollback_after_failed_postcheck) ... ok
+test_busy_sessions (__main__.Transaction.test_busy_sessions) ... ok
+test_calibration_or_dependency_change (__main__.Transaction.test_calibration_or_dependency_change) ... ok
+test_failed_display (__main__.Transaction.test_failed_display) ... ok
+test_helper_drift (__main__.Transaction.test_helper_drift) ... ok
+test_lost_backlight (__main__.Transaction.test_lost_backlight) ... ok
+test_manifest_traversal_or_duplicate (__main__.Transaction.test_manifest_traversal_or_duplicate) ... ok
+test_pin_checks (__main__.Transaction.test_pin_checks) ... ok
+test_plan_apply_idempotence_restore (__main__.Transaction.test_plan_apply_idempotence_restore) ... ok
+test_rollback_rejects_corrupt_or_unsafe_backup (__main__.Transaction.test_rollback_rejects_corrupt_or_unsafe_backup) ... ok
+test_rollback_rejects_modified_target (__main__.Transaction.test_rollback_rejects_modified_target) ... ok
+test_source_changed_after_extraction (__main__.Transaction.test_source_changed_after_extraction) ... ok
+test_wrong_target_release_or_abi (__main__.Transaction.test_wrong_target_release_or_abi) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.089s
+
+OK

@@ -1,0 +1,25 @@
+[Unit]
+Description=Pi network updates for the registered Web SSH agent
+After=local-fs.target NetworkManager.service
+ConditionFileIsExecutable=/etc/pi3ui/report-ip-registered
+
+[Service]
+Type=exec
+RuntimeDirectory=pi3ui-ip-report
+RuntimeDirectoryMode=0700
+ExecStart=/usr/bin/python3 -I -B /opt/pi3ui/network/report_ip.py
+ExecReload=/usr/bin/touch /run/pi3ui-ip-report/pending
+UMask=0077
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=14s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+LimitCORE=0
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target

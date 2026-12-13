@@ -1,0 +1,23 @@
+[Unit]
+Description=Pi 3 temporary Wi-Fi setup via screen QR
+After=NetworkManager.service
+Requisite=NetworkManager.service
+ConditionPathExists=/opt/pi3ui/wifi/wifi.py
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -B /opt/pi3ui/wifi/wifi.py
+Restart=on-failure
+RestartSec=10s
+TimeoutStopSec=45s
+UMask=0077
+RuntimeDirectory=pi3ui-wifi
+RuntimeDirectoryMode=0700
+LimitCORE=0
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

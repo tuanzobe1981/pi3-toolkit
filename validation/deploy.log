@@ -1,0 +1,31 @@
+Using R4 ZIP 7d049f6d09570d21d19a2e315a2d95166c20a45008d93f2ac3ce12b16c307fbf
+test_active_jobs (__main__.Deploy.test_active_jobs) ... ok
+test_api_drift_before_commit (__main__.Deploy.test_api_drift_before_commit) ... ok
+test_application_failure_before_package_purge (__main__.Deploy.test_application_failure_before_package_purge) ... ok
+test_browser_socket_failure (__main__.Deploy.test_browser_socket_failure) ... ok
+test_changed_backup (__main__.Deploy.test_changed_backup) ... ok
+test_changed_browser (__main__.Deploy.test_changed_browser) ... ok
+test_changed_tft (__main__.Deploy.test_changed_tft) ... ok
+test_connect_service_not_restarted (__main__.Deploy.test_connect_service_not_restarted) ... ok
+test_corrupt_surviving_backup_not_replaced (__main__.Deploy.test_corrupt_surviving_backup_not_replaced) ... ok
+test_drop_temporary_keep_saved (__main__.Deploy.test_drop_temporary_keep_saved) ... ok
+test_install_repeat_rollback (__main__.Deploy.test_install_repeat_rollback) ... ok
+test_modified_r4_api_before_retry (__main__.Deploy.test_modified_r4_api_before_retry) ... ok
+test_pending_only_explicit_recovery (__main__.Deploy.test_pending_only_explicit_recovery) ... ok
+test_preexisting_https_failure (__main__.Deploy.test_preexisting_https_failure) ... ok
+test_preflight_low_supply_or_disk (__main__.Deploy.test_preflight_low_supply_or_disk) ... ok
+test_preflight_web_backup_fails (__main__.Deploy.test_preflight_web_backup_fails) ... ok
+test_purge_failure_then_retry_preserves_install (__main__.Deploy.test_purge_failure_then_retry_preserves_install) ... ok
+test_reject_missing_r3_evidence (__main__.Deploy.test_reject_missing_r3_evidence) ... ok
+test_saved_pairing_count_change (__main__.Deploy.test_saved_pairing_count_change) ... ok
+test_tft_unstable_recovery (__main__.Deploy.test_tft_unstable_recovery) ... ok
+test_tls_fails_recovery (__main__.Deploy.test_tls_fails_recovery) ... ok
+test_unexpected_api (__main__.Deploy.test_unexpected_api) ... ok
+test_unknown_local_edit_untouched (__main__.Deploy.test_unknown_local_edit_untouched) ... ok
+test_unpaired_no_bypass (__main__.Deploy.test_unpaired_no_bypass) ... ok
+test_unweb_file_operations_integration (__main__.Deploy.test_unweb_file_operations_integration) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 7.915s
+
+OK

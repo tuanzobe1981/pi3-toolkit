@@ -1,0 +1,21 @@
+test_apk_layout_and_pins (__main__.Link.test_apk_layout_and_pins) ... ok
+test_apk_retry_is_windows_only_no_ssh (__main__.Link.test_apk_retry_is_windows_only_no_ssh) ... ok
+test_cached_digest_tamper (__main__.Link.test_cached_digest_tamper) ... ok
+test_complete_and_cached_delivery (__main__.Link.test_complete_and_cached_delivery) ... ok
+test_duplicate_result_is_not_overwritten (__main__.Link.test_duplicate_result_is_not_overwritten) ... ok
+test_error_code (__main__.Link.test_error_code) ... ok
+test_existing_deploy_defers_work (__main__.Link.test_existing_deploy_defers_work) ... ok
+test_in_use (__main__.Link.test_in_use) ... ok
+test_incomplete (__main__.Link.test_incomplete) ... ok
+test_interrupted_no_new_deploy (__main__.Link.test_interrupted_no_new_deploy) ... ok
+test_lost_reply_does_not_start_a_second_ssh (__main__.Link.test_lost_reply_does_not_start_a_second_ssh) ... ok
+test_no_missing_evidence_success (__main__.Link.test_no_missing_evidence_success) ... ok
+test_old_log_not_accepted (__main__.Link.test_old_log_not_accepted) ... ok
+test_start_holds_exclusive_lock (__main__.Link.test_start_holds_exclusive_lock) ... ok
+test_verified_win_install_signs_once_and_preserves_both_results (__main__.Link.test_verified_win_install_signs_once_and_preserves_both_results) ... ok
+test_windows_receiver_checksum_and_cleanup (__main__.Link.test_windows_receiver_checksum_and_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.529s
+
+OK

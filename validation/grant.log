@@ -1,0 +1,9 @@
+test_live_acl_and_restart (__main__.Grant.test_live_acl_and_restart) ... ok
+test_locked_database (__main__.Grant.test_locked_database) ... ok
+test_path_guards (__main__.Grant.test_path_guards) ... ok
+test_revocation_and_input (__main__.Grant.test_revocation_and_input) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.574s
+
+OK

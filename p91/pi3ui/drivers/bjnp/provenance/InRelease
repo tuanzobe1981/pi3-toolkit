@@ -1,0 +1,202 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Origin: Raspbian
+Label: Raspbian
+Suite: stable
+Codename: trixie
+Date: Sat, 12 Dec 2026 10:27:07 UTC
+Architectures: armhf
+Components: main contrib non-free rpi firmware
+Description: Debian armhf testing distribution for Raspberry Pi
+MD5Sum:
+ a74c68f53d2f07bef0a052655a3c65a0 83800815 main/binary-armhf/Packages
+ 98a9d477e67a2c80060ca005537377d6 21712376 main/binary-armhf/Packages.gz
+ 30fb8debbd653dae46a36d4dc7c447de 15716112 main/binary-armhf/Packages.xz
+ 3ae69d1cbef047fef5641695e84a96d0 149 main/binary-armhf/Release
+ 9beab16221a1de99d57b99a0907ca77c 267616 main/debian-installer/binary-armhf/Packages
+ 54911dbd444de6c805584f3b07a9a0e8 78811 main/debian-installer/binary-armhf/Packages.gz
+ 538413f51d54174ea2613404f52b09e9 65020 main/debian-installer/binary-armhf/Packages.xz
+ c25c67fab55cffd234bd7b12eaf9e06c 74990441 main/source/Sources
+ 03975efa00cc03292cc12553510fa158 19397469 main/source/Sources.gz
+ cd86c9845402958eb716397f0c3445b5 15412548 main/source/Sources.xz
+ 4cec8dca27312eb805542c95c4fdb930 150 main/source/Release
+ c38caa316eaa7d08636f5d38606d4cdb 236628 contrib/binary-armhf/Packages
+ d65eb5c9b964451a4f737cd40553836a 75340 contrib/binary-armhf/Packages.gz
+ c58d0498f68e82cc2b0fff398674d689 65044 contrib/binary-armhf/Packages.xz
+ ef76b4bdd97d38604ef128b5d3830f59 152 contrib/binary-armhf/Release
+ 2c9f4e962311fd1a2c7322a28d3799b6 440598 contrib/source/Sources
+ 1bc7ce90642f993b642731320016fccf 127139 contrib/source/Sources.gz
+ adc2a0a0c088eedbeb52f49a38e5ed11 107504 contrib/source/Sources.xz
+ 3dffb55075d66dee65ccd6e3569f1595 153 contrib/source/Release
+ 874fc0332e86c698400038ef8f04259a 679328 non-free/binary-armhf/Packages
+ 359f70f4d30c6bfea07663ec3100c056 151398 non-free/binary-armhf/Packages.gz
+ 7114ca34c769368eb35ad1478f5eb66c 121936 non-free/binary-armhf/Packages.xz
+ 6699b0874d711b697b7bc047f1b05f1f 153 non-free/binary-armhf/Release
+ 1a35b86858e2d5d094d10e9aeaea07bb 710103 non-free/source/Sources
+ d4ec073296f9a5c7987625f2cdb363ea 187596 non-free/source/Sources.gz
+ c57315e4a77a4fb4173cc4ad63af305a 156892 non-free/source/Sources.xz
+ baff18ca7792096310768d0f46b6c3db 154 non-free/source/Release
+ ad781870fa88bdf94d0b53f9fc2867e5 780 rpi/binary-armhf/Packages
+ 95b0b83fa7cdb9bda37eca34146a71fd 511 rpi/binary-armhf/Packages.gz
+ 6d533981c9b33374b7b717d59b280bba 592 rpi/binary-armhf/Packages.xz
+ 7aba182e24e4c7c69c23ab20b2df9f9d 148 rpi/binary-armhf/Release
+ f53cef611afc0c5cb104fda8ec593228 906 rpi/source/Sources
+ 96f835a45b07ddbd1738335c3094329e 514 rpi/source/Sources.gz
+ 968d1ddc03876f65bfd605b4d208b70a 588 rpi/source/Sources.xz
+ ebd854cd0ef22860b2f633d17c0ddc4a 149 rpi/source/Release
+ 463da616978c386d6802c96ca0fbf240 4243 firmware/binary-armhf/Packages
+ 520fbaf9233c456008ad30bfb8de5072 1201 firmware/binary-armhf/Packages.gz
+ 6eb9976d64bd3386e19b2b399a8581e3 1232 firmware/binary-armhf/Packages.xz
+ d062cc51ac9addc8dc3471814b7084cc 153 firmware/binary-armhf/Release
+ 40f2153b1a1bd229e69305fa5be39a7b 1681 firmware/source/Sources
+ 7b75cec7eb703329236f593be9cd9c9e 677 firmware/source/Sources.gz
+ ec5343a68232fd0900a355f0c3b8392f 736 firmware/source/Sources.xz
+ 8ea82219c23d23776329a49731e6c940 154 firmware/source/Release
+ 67c8be0d5ad9f39842c50d4b3ffdb606 821209642 main/Contents-armhf
+ 606aa200d04bfceea4d65b196d59c18e 52355907 main/Contents-armhf.gz
+ 34d8eb7288a139320758d71dcd687f6c 2622059 contrib/Contents-armhf
+ da676b652c6b6d1fe165540381cbe9f8 173608 contrib/Contents-armhf.gz
+ e1db6da29d35df8a0b817bde446c143c 18563586 non-free/Contents-armhf
+ 8b22aaa0cba2adecbfd17126161f1872 985929 non-free/Contents-armhf.gz
+ fd9194397c6df6a0be015fadec0b3225 218 rpi/Contents-armhf
+ a3d9f450a473a5aa91ba5bf63d3974ae 101 rpi/Contents-armhf.gz
+ 0f02c7bbd26ef385b307d6d352935ca0 51588 firmware/Contents-armhf
+ 3ee267035ba7d5e452c3023043c55748 4152 firmware/Contents-armhf.gz
+ 3ba2a01b3d35d6aff3eff1b6780d2d69 841366392 Contents-armhf
+ 3a08b4ba18463e76201ef7bb1da9a04f 53432956 Contents-armhf.gz
+ 210b41ab77a13460d2d6fcb7359146a2 368501 main/Contents-udeb-armhf
+ a5b854648dbb64b323de5534a9c6fba9 32262 main/Contents-udeb-armhf.gz
+ 210b41ab77a13460d2d6fcb7359146a2 368501 uContents-armhf
+ a5b854648dbb64b323de5534a9c6fba9 32262 uContents-armhf.gz
+SHA1:
+ ec0acce3c1d873cfa4ceac4255b18e719954275e 83800815 main/binary-armhf/Packages
+ db43e9bfc612db9a5a2acfe0e060c977547c6aa9 21712376 main/binary-armhf/Packages.gz
+ ac7d1c8ed0c1d8cbb8000d1f92a6a9db4393f4f2 15716112 main/binary-armhf/Packages.xz
+ 39e832716efb5c4f3169c045e69c46ad0b980d54 149 main/binary-armhf/Release
+ 4bb34f2a4b60408889827bbb08a72453f8b2de74 267616 main/debian-installer/binary-armhf/Packages
+ 43ab887b5ddb92f2c8f28c65259c26ccd6d96806 78811 main/debian-installer/binary-armhf/Packages.gz
+ 7042630dca60d489de8556e04169c9fda40e78bb 65020 main/debian-installer/binary-armhf/Packages.xz
+ de68d5c018991b4864d7fdc0b8ebca254e610d1d 74990441 main/source/Sources
+ 8bc99a6d9b4676aae925ecec69a1b6aa44e93af2 19397469 main/source/Sources.gz
+ f853f4e6bcc1eb6280b00d6d07a29fe0003f27da 15412548 main/source/Sources.xz
+ 206aea21a724f4bb97d52e6388d80be3becc5ed5 150 main/source/Release
+ 5301430a9ef4dce0cd98fe218cde607988cb3b67 236628 contrib/binary-armhf/Packages
+ 1df2352c6dc71e0bb1898f44dea86aa364dd5498 75340 contrib/binary-armhf/Packages.gz
+ c9f5fa9e79d35cadc31404e68c644429f596dcb1 65044 contrib/binary-armhf/Packages.xz
+ d5070c77843dbd53a6f74e24f4cddae227a7e57e 152 contrib/binary-armhf/Release
+ 730473c370063a9cf02f76ccac87c9e09f7df4c1 440598 contrib/source/Sources
+ 1b97c6dfa12c9dbc1c06c6e8fa1db8d168181eef 127139 contrib/source/Sources.gz
+ 39b443dfed3c020a41da8998c0e3e80955593707 107504 contrib/source/Sources.xz
+ 7b3d6dffe00b49f8999b632838efb833fce91a16 153 contrib/source/Release
+ ef53cc34a91626469804776247498f10ec0810fe 679328 non-free/binary-armhf/Packages
+ 8a387eaf68f4a430dc270c592745111db3dec58a 151398 non-free/binary-armhf/Packages.gz
+ ee174ea60898663561e208706a88fb9285fe0575 121936 non-free/binary-armhf/Packages.xz
+ 050812d9c35c41918a39f56f7cb147fdcdcc2a7d 153 non-free/binary-armhf/Release
+ 1fe2ab00d4576df3f4ca6151a6a2b604e06583a7 710103 non-free/source/Sources
+ 95e7326b9280be4f5d9e39a9198cfd0eac0b078c 187596 non-free/source/Sources.gz
+ 5a2abc79943971d34c465036c36918aee0779642 156892 non-free/source/Sources.xz
+ 66b2ce29279c210c9e001c0db10712b868415747 154 non-free/source/Release
+ e701e94420a126e13acb94da5cf7bc1ee0fc6c73 780 rpi/binary-armhf/Packages
+ b794568fb26c54d62a05069cb34f61bd1db9d3cc 511 rpi/binary-armhf/Packages.gz
+ 2dfb68342e58b68e395d358761b6d99a5760ff5b 592 rpi/binary-armhf/Packages.xz
+ ddadb171a6d6bee5b9d0920650a68ccb7c116ad9 148 rpi/binary-armhf/Release
+ e3b0af140af83a533c26e95c9097f091d747d38b 906 rpi/source/Sources
+ 4383185d406631cf28a0d04dcead6e7a7697cdbd 514 rpi/source/Sources.gz
+ fafed7c3c98411e59b74c56c4d0cc56baf780b86 588 rpi/source/Sources.xz
+ d85d1e315b5d2332c7ab594ae3e281c30e42a66f 149 rpi/source/Release
+ a3119854654ff925e1338c87177601048d9078b0 4243 firmware/binary-armhf/Packages
+ aa20d7e17f5e8f9811bf7fe567cddcf51f3a59fc 1201 firmware/binary-armhf/Packages.gz
+ dfc913376e15eb9780395b36fa138852f10991f8 1232 firmware/binary-armhf/Packages.xz
+ 0c36f53e9e1a0015ed49c409d53b5f165d2218e8 153 firmware/binary-armhf/Release
+ e0252652eb79509ad010671634f3f59599036f0c 1681 firmware/source/Sources
+ 10b99cc7c8b97714955d0f76c53bb40de2a3068d 677 firmware/source/Sources.gz
+ b0583351f23b80f6836db126cb9dd33991f1dd5b 736 firmware/source/Sources.xz
+ 235656fa746bdd98c55677a540dc50ad47798e3a 154 firmware/source/Release
+ e30e673986cb2b727957962b1dea33d98aede705 821209642 main/Contents-armhf
+ 04224f50b8bb360cc2ece7a0291b207f8fe099f3 52355907 main/Contents-armhf.gz
+ 49efd8d3a3f1a13c4bd9a871e0c48f97699992ae 2622059 contrib/Contents-armhf
+ ce4ee99d1caf780ecd94b54332ece0769eb4169a 173608 contrib/Contents-armhf.gz
+ 33c8f798e462aa075bb7bbfa81bbcd460d7a1c1b 18563586 non-free/Contents-armhf
+ 62e829ef87d1fbc5b7578e8eee575d1c675c5a6b 985929 non-free/Contents-armhf.gz
+ 6a45ddcbd3d55a30d231d7ce3b016737b4751432 218 rpi/Contents-armhf
+ 1744f8ebf4eb993f2878fb28a9508483c8b1a153 101 rpi/Contents-armhf.gz
+ 2f0efbc4b54603b7c472f8a331daf0e64f740806 51588 firmware/Contents-armhf
+ 4757369c48fecf86ba67b6c8fba362df62ebc07b 4152 firmware/Contents-armhf.gz
+ c0a729b03de35c67e09b437ebc859bfe0159bb18 841366392 Contents-armhf
+ 3e8a79a865f3515266245d06775c99c98a170b87 53432956 Contents-armhf.gz
+ 0d59f8d8385bba5bf65dd1564855dbc0bde096bb 368501 main/Contents-udeb-armhf
+ 3ea3505c882c2a0e1f0715e628244290a1d1cf05 32262 main/Contents-udeb-armhf.gz
+ 0d59f8d8385bba5bf65dd1564855dbc0bde096bb 368501 uContents-armhf
+ 3ea3505c882c2a0e1f0715e628244290a1d1cf05 32262 uContents-armhf.gz
+SHA256:
+ 6662a22feea028a5d3ddccdd0ca32df4aa373a1c41a9ca16e018200737fc826b 83800815 main/binary-armhf/Packages
+ d41d2e986ac2dc22340bf59ed71a8c0f01600001af1fde90cc073ee96d7df318 21712376 main/binary-armhf/Packages.gz
+ 1c5d8b20e936e89a2abdc3fe782a11730db67a1f75cdf7090bb7d2ba168718bd 15716112 main/binary-armhf/Packages.xz
+ d70f240e2d9b2910cd57b23f6962e13a599d05430e4e0f42f5199537ecc39f52 149 main/binary-armhf/Release
+ 277145948709ca3c7729535671d9eff16ec4266a1f7de62b4de3ca3851639162 267616 main/debian-installer/binary-armhf/Packages
+ 5930074c66a92eef0e162a9c4223382c283179e9ede1364a23194983fd3c0d59 78811 main/debian-installer/binary-armhf/Packages.gz
+ e7e6f2d8531aa074327ae41e5d02db3e5c7314fedc06d83f27575d67c0dd5aac 65020 main/debian-installer/binary-armhf/Packages.xz
+ bc8056dcaa1c6bb0a141db3bd54d5b96f80246cd870eac677e9036800d28e981 74990441 main/source/Sources
+ 0f396e9eee1031f97dcf8d7af21bb7ee7ebb217c12993b1b6a8255442e9b93bb 19397469 main/source/Sources.gz
+ 1550bce3579085bd13daf9b42a6f27481d0fb0b5534d3e03a4adbac018753ae0 15412548 main/source/Sources.xz
+ 45bec60530fff8ada918ae4ef37fb7145eb3f38da1beeacde57eeff64fdf4ac5 150 main/source/Release
+ 259447138590f79e3847fe281970cec2b62aa1e3ef3d069de5284bb54ca1b284 236628 contrib/binary-armhf/Packages
+ 9e85d479481e0ef6b0adfa4f5dc4a50e183b2bcd72dfd74fd8f53796e7334ef7 75340 contrib/binary-armhf/Packages.gz
+ 9411f5eecd59a35e4d0985f60d4441171069a0dc93a3a298c4fa80dd3435da1e 65044 contrib/binary-armhf/Packages.xz
+ b509ac73567b40579af0b32dd9a970832d8f2d8afa5261a24917dd6e53086a32 152 contrib/binary-armhf/Release
+ 24d7e42b6e47de5b238113c366c8de4550b8fdd87f9f1ca98e310f0676d5e1bc 440598 contrib/source/Sources
+ bd9769c65645e70469f842e645c09a99f09ada0165e0a18d52b212b599c00f82 127139 contrib/source/Sources.gz
+ 572dcff33c52490838ff4cf369d6818a7619914b2a2903c4e3430c3de0af20a6 107504 contrib/source/Sources.xz
+ 043410a59db59880a4b1a46ca91f1b73ad3bb570e07efdb432db3d61ec738ad1 153 contrib/source/Release
+ 5f7048a9de00d542427aa7c02161a253a038d92f6d6ec11631fc2f6be2cf249f 679328 non-free/binary-armhf/Packages
+ b510ec2c70105165ea8f255c0ab8fac038c299426b26e95a5aa2f3b3bdde39f1 151398 non-free/binary-armhf/Packages.gz
+ e88c0893632a9b10fdeb7302c754189d6f232aea7d905d3d703bd1c477418b65 121936 non-free/binary-armhf/Packages.xz
+ 2516da7c43812a1859470366b94fdac27680b04e6172e5c9d33205ac3bc0fc44 153 non-free/binary-armhf/Release
+ 316645c58a750b6a765c70cd83d2b578c8bf6017d9e40817121cce564b851a67 710103 non-free/source/Sources
+ 76df4ca3ab248eee706092a9838e868df02fa778cfd96d818eba75ec5fc7c04b 187596 non-free/source/Sources.gz
+ 8bcb08f3d2c3be9649f027e7f7deeddf8bbfd42c5ed03c72cf213b67d0cb9276 156892 non-free/source/Sources.xz
+ e2dafd9752e4c3b66223cc89e2759c49e94d641f384065f5c98c1f11e7ed1742 154 non-free/source/Release
+ e76ab9c555d7e56ad950f35e3a4f499f8974553a53e085cbd5b6b802d5cefc86 780 rpi/binary-armhf/Packages
+ f20f3625480cc6edfbc2dc4f31d3b108830cd981c49a06e7549c7732a20dcc11 511 rpi/binary-armhf/Packages.gz
+ 91ca0a6f8842644be91a7d9bd326c79bdcf74b241e98de0f84919ca554c7840d 592 rpi/binary-armhf/Packages.xz
+ c466c31da332f9913bc1ef39218d7b4248a7f71f3b396cdcb43bf38728837566 148 rpi/binary-armhf/Release
+ 3468661b7edb55a3c68c03a914a83f53a0578ae5ff9ebd8723fd3b0f0dae31f3 906 rpi/source/Sources
+ d89e16de6083b7b06e94c984065f4aba870750d661ef0b825bc74bc121b765ab 514 rpi/source/Sources.gz
+ 92b3441e39525a3c850e99f49e739138b5a31d4ecd449b1878ab7c669142e083 588 rpi/source/Sources.xz
+ cf0713cc732c72afb71e7dd3e6fd4061aed9d054a846f2f67674c43f3b9bb31b 149 rpi/source/Release
+ ebc9e549d3841cdfb6342413127b96039451039d596acafe34dfb1a49e1dbb72 4243 firmware/binary-armhf/Packages
+ fe16962843bd621e3dd4552af7ccfcf4d4e798733782bd767b493df048e9fb3a 1201 firmware/binary-armhf/Packages.gz
+ 69f2da2b5945a0e535df97f7405510c607bc47335ae9ae20a9b7eebd1553b39a 1232 firmware/binary-armhf/Packages.xz
+ e32add829cb820c6ffe85761c3b631bfd87751f762e6fdbd62908bd4fee380ce 153 firmware/binary-armhf/Release
+ 5768261337cef9d44f83c7bd1aff05e74a98816143495c65dfbb8b0871e98c3e 1681 firmware/source/Sources
+ 838eb9d8545219650fef8294b0aed5101b3d2841cf7efaef6aa82e7687b20b17 677 firmware/source/Sources.gz
+ ef2fd3794d1388c95fa2272fe958311fe7f1b9d179440575de2aac5e42a13c17 736 firmware/source/Sources.xz
+ e927c16e49a36da1b8921ada72be7ad5a3f42676bd18f79be4d29deeb3f419b4 154 firmware/source/Release
+ 8b308cc4afcbd1d8490d5d1b940346d39d724647a68e01f9db921b7bd0706d64 821209642 main/Contents-armhf
+ a761ff6dcbe6a0c3ff452efedabf468396c7985b4df16543a03aae78d90d2aea 52355907 main/Contents-armhf.gz
+ 7593539595cd3fca726b688cf9a4e7f1a78636ef5f553d9870e3e3720f137d21 2622059 contrib/Contents-armhf
+ 2e30d716e38bc53d383e76716f3a1b8e1c6bb4bcc4e795e738645e0163ae3943 173608 contrib/Contents-armhf.gz
+ 665e906965111cd5944fde3695c95af237ef075385884ca34fd72d8906d0a503 18563586 non-free/Contents-armhf
+ 0a2b2e0a34771e3990214891d84618916d1972740a401360964dba04ef3fa5b5 985929 non-free/Contents-armhf.gz
+ f7e4ebd4f8c56f8af31835435740bb8dae14f4b286856b4c0347843025623322 218 rpi/Contents-armhf
+ 1e5574e45f89c0ee419f9107282e45ea5fefde2a0559c7624dd300a86225f350 101 rpi/Contents-armhf.gz
+ fc85ba4b3e0d358bc9a2f71bc977e6d5f5661bfa655808e57809bd364703bbbc 51588 firmware/Contents-armhf
+ 82bb0878b59ee860eb8cccf43893b56754732fbdc5e9bda3c530253168be2970 4152 firmware/Contents-armhf.gz
+ ca3c2c59265e82c7f36f0abafe7c676dccad3a24d7ca52330279cd3aa5786df5 841366392 Contents-armhf
+ a684a158311a4d77ee561bb828cb0b7df64cfd2c9936edd1d00cd94522f5b38a 53432956 Contents-armhf.gz
+ 4f42fab52557638880d40d3578f3be5b5d3ece94bcabd2b8650f6db9f1b2f274 368501 main/Contents-udeb-armhf
+ 521ccda4a8ce7259f5324d54d5efbbcc899170d748569b670a6a237dd28ceb03 32262 main/Contents-udeb-armhf.gz
+ 4f42fab52557638880d40d3578f3be5b5d3ece94bcabd2b8650f6db9f1b2f274 368501 uContents-armhf
+ 521ccda4a8ce7259f5324d54d5efbbcc899170d748569b670a6a237dd28ceb03 32262 uContents-armhf.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAEBCAAdFiEEoNo40Ndui11jiHKBkWWTjZD93S4FAmsdIXsACgkQkWWTjZD9
+3S73lggAyoT98tqh9K01ChNqzoIpBSdxcSQdfMxuOvWSKXPvBaHv4SNI7LOlEc6v
+Xe4Sk+0GZW9xkmUgYA4bsnaomJCmAaTdDljdAES+RQQVyspB14QueXcOz/MuZRoc
+CzvfXD0UglE6dPztASroaqGF95sULgJan0l9009AyKvV1rU2AnHm6tLDcBiAd5yQ
+LtTTDNMzV1ACVaduSYlT641Y4/SeE3hxllWqhm+Fj93fU133fQzpWTsDK/eJQyNZ
+NCis5LUWoV3lb87Na5NiwTt/KEbHLMrMgo0SkxWRez34BYgMGtxeATehEmVkbivR
+BoWbrzau/YL40p019BsBTkOdlj0iQg==
+=GsF2
+-----END PGP SIGNATURE-----

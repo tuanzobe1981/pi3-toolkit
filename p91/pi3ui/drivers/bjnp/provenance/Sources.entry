@@ -1,0 +1,29 @@
+Package: cups-bjnp
+Binary: cups-backend-bjnp
+Version: 2.0.3-5
+Maintainer: Debian Printing Team <debian-printing@lists.debian.org>
+Uploaders: Thorsten Alteholz <debian@alteholz.de>
+Build-Depends: cups-daemon, cups-filters, debhelper-compat (= 13), libcups2-dev
+Architecture: any
+Standards-Version: 4.7.0
+Format: 3.0 (quilt)
+Files: 
+ b29c561044813dee0315ecfdc6060d81 2133 cups-bjnp_2.0.3-5.dsc
+ 1d5a1588f3649ce7c5758cbea5a86900 140764 cups-bjnp_2.0.3.orig.tar.gz
+ 300ae6d1160ae614c845da798e487788 4800 cups-bjnp_2.0.3-5.debian.tar.xz
+Checksums-Sha1: 
+ 90a7c843a124bd24694726f7caed7e3feb52ca96 2133 cups-bjnp_2.0.3-5.dsc
+ 5eadaa364488cc3c26a201897cd43ee7fe0906d1 140764 cups-bjnp_2.0.3.orig.tar.gz
+ 13731e898d143e4ef9f4b958de2d88397471dd55 4800 cups-bjnp_2.0.3-5.debian.tar.xz
+Checksums-Sha256: 
+ 8da16267d341ff05641a90ef4e2a3b2ed2f0d1b8e70a40aff53c3ac83c49d14d 2133 cups-bjnp_2.0.3-5.dsc
+ c914b2fd9d8e26ce22f2df6244d9defeec31ee9a5360f723eecb3b00f2168500 140764 cups-bjnp_2.0.3.orig.tar.gz
+ 9cb7ff6a286c6068a4e89378b4e8b6154ba73aa808ad60fc2087ad222fcad303 4800 cups-bjnp_2.0.3-5.debian.tar.xz
+Vcs-Browser: https://salsa.debian.org/printing-team/cups-bjnp
+Vcs-Git: https://salsa.debian.org/printing-team/cups-bjnp.git
+Homepage: http://cups-bjnp.sourceforge.net/
+Package-List: 
+ cups-backend-bjnp deb text optional arch=any
+Directory: pool/main/c/cups-bjnp
+Priority: source
+Section: misc

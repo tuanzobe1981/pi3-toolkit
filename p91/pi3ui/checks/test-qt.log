@@ -1,0 +1,17 @@
+PASS 12 apps x 10 touch round trips, home, menu, page 2, back, status, no logo outside home
+PASS QT 20 MHz, rotation   0, brightness  85, changed frames 87, bytes/6s 1090059, peak 30570
+PASS QT 20 MHz, rotation 180, brightness 100, changed frames 87, bytes/6s 1091514, peak 30570
+PASS QT 18 MHz, rotation   0, brightness  85, changed frames 87, bytes/6s 1079910, peak 30089
+PASS QT 18 MHz, rotation 180, brightness 100, changed frames 87, bytes/6s 1081912, peak 30089
+PASS QT 16 MHz, rotation   0, brightness  85, changed frames 87, bytes/6s 1067581, peak 29674
+PASS QT 16 MHz, rotation 180, brightness 100, changed frames 87, bytes/6s 1067427, peak 29674
+PASS QT 14 MHz, rotation   0, brightness  85, changed frames 44, bytes/6s 584590, peak 31096
+PASS QT 14 MHz, rotation 180, brightness 100, changed frames 44, bytes/6s 584799, peak 31096
+PASS QT 12 MHz, rotation   0, brightness  85, changed frames 44, bytes/6s 576357, peak 30745
+PASS QT 12 MHz, rotation 180, brightness 100, changed frames 44, bytes/6s 576852, peak 30745
+PASS QT 10 MHz, rotation   0, brightness  85, changed frames 44, bytes/6s 568450, peak 30197
+PASS QT 10 MHz, rotation 180, brightness 100, changed frames 44, bytes/6s 569523, peak 30197
+PASS QT  4 MHz, rotation   0, brightness  85, changed frames 23, bytes/6s 318150, peak 34229
+PASS QT  4 MHz, rotation 180, brightness 100, changed frames 23, bytes/6s 318613, peak 34180
+PASS QT 20 MHz, rotation   0, brightness  10, changed frames 87, bytes/6s 965622, peak 27466
+PASS complete 6s loop, unchanged header + button, clock wrap, custom wallpaper, reset, sleep and wake.

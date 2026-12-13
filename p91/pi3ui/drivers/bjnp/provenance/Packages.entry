@@ -1,0 +1,21 @@
+Package: cups-backend-bjnp
+Source: cups-bjnp
+Version: 2.0.3-5
+Architecture: armhf
+Maintainer: Debian Printing Team <debian-printing@lists.debian.org>
+Installed-Size: 56
+Depends: libc6 (>= 2.34), libcups2t64 (>= 1.4.0)
+Recommends: printer-driver-gutenprint
+Homepage: http://cups-bjnp.sourceforge.net/
+Priority: optional
+Section: text
+Filename: pool/main/c/cups-bjnp/cups-backend-bjnp_2.0.3-5_armhf.deb
+Size: 22560
+SHA256: 9aea396eaabc4e94b8a563ed141632c3a0de526e8341ac219bfbf5f0fe65ec8b
+SHA1: 386ce46432da4ee737c3325350b2cd967c091db7
+MD5sum: 4cce407175a522963152c9652c12b83d
+Description: printer backend for Canon BJNP protocol
+ This package provides a back-end for CUPS printing system to interface
+ with Canon printers using the proprietary USB over IP BJNP protocol. This
+ back-end allows Cups to print over the network to a Canon printer and was
+ designed by reverse engineering the protocol.

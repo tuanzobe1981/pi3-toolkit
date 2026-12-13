@@ -1,0 +1,6 @@
+mac,name,kind,vendor,os,services,date
+02:00:00:00:00:01,Máy trạm mẫu,Máy tính,,Windows 10,"SSH 22, RDP 3389, SMB 445",2026-12-01 09:30
+02:00:00:00:00:02,Router mẫu,Bộ định tuyến,,,"HTTP 80, HTTPS 443",2026-12-01 09:31
+02:00:00:00:00:03,Camera mẫu,Camera IP,,,"HTTP 80, RTSP 554, CAM 1",2026-12-01 09:32
+02:00:00:00:00:04,Máy in mẫu,Máy in,Canon,,IPP 631,2026-12-01 09:33
+02:00:00:00:00:05,Chấm công mẫu,Máy chấm công,,,CHAMCONG 5001,2026-12-01 09:34

@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'vn.quoctuan.piconnect'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'vn.quoctuan.piconnect'
+        minSdk 26
+        targetSdk 36
+        versionCode 904
+        versionName '0.9.4'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

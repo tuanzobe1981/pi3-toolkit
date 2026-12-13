@@ -1,0 +1,29 @@
+[Unit]
+Description=Pi 3 local network and camera test tools
+After=local-fs.target
+
+[Service]
+Type=exec
+User=pi3field
+Group=pi3field
+SupplementaryGroups=audio lp
+RuntimeDirectory=pi3field
+RuntimeDirectoryMode=0700
+WorkingDirectory=/run/pi3field
+UMask=0077
+ExecStart=/usr/bin/python3 -I -B /opt/pi3ui/field/service.py
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+LimitCORE=0
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=8s
+
+[Install]
+WantedBy=multi-user.target

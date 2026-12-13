@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs on NetworkManager events. Never wait for a network request here.
+case "${2-}" in
+    up|down|dhcp4-change|reapply|connectivity-change|vpn-up|vpn-down|device-add|device-delete)
+        /usr/bin/systemctl --no-block reload pi3ui-ip-report.service >/dev/null 2>&1 || :
+        ;;
+esac
+exit 0

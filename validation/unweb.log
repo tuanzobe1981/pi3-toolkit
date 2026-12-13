@@ -1,0 +1,21 @@
+Host simulation only. Unprivileged temporary target. No systemd or package commands executed.
+R3 installation ZIP verified. API payload SHA256 8209765c19f1809092ec2eb2b6d4a106c45c79b980adeb63b1ac3a3f461acb57
+test_01_exact_r3_remove_purge_repeat_no_collateral (__main__.Removal.test_01_exact_r3_remove_purge_repeat_no_collateral) ... ok
+test_block_unsafe_preflight (__main__.Removal.test_block_unsafe_preflight) ... ok
+test_deny_unknown_report (__main__.Removal.test_deny_unknown_report) ... ok
+test_dpkg_failure_and_retry (__main__.Removal.test_dpkg_failure_and_retry) ... ok
+test_leftovers_forbid_purge (__main__.Removal.test_leftovers_forbid_purge) ... ok
+test_lingering_executable (__main__.Removal.test_lingering_executable) ... ok
+test_live_browser_or_unmanaged_file (__main__.Removal.test_live_browser_or_unmanaged_file) ... ok
+test_modified_after_backup (__main__.Removal.test_modified_after_backup) ... ok
+test_package_absent (__main__.Removal.test_package_absent) ... ok
+test_package_config_files (__main__.Removal.test_package_config_files) ... ok
+test_rollback_after_interrupted_restart (__main__.Removal.test_rollback_after_interrupted_restart) ... ok
+test_rollback_and_repeat (__main__.Removal.test_rollback_and_repeat) ... ok
+test_rollback_keeps_foreign_change (__main__.Removal.test_rollback_keeps_foreign_change) ... ok
+test_version_changed_after_commit (__main__.Removal.test_version_changed_after_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.208s
+
+OK
