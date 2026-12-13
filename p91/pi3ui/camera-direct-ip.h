@@ -271,7 +271,7 @@ inline bool poll(Ms now){
  return changed;
 }
 inline void tap(int x,int y){
- if(session.stage==Found&&session.candidate&&x>=10&&x<205&&y>=254&&y<311){
+ if(session.stage==Found&&session.candidate&&x>=10&&x<470&&y>=66&&y<132){
 #if !defined(PI3UI_FAKE_SPI) && !defined(PI3_FIELD_TEST)
   auto live=inspect();
   if(!live.online||live.shared||!live.checked||live.self(session.candidate)){
@@ -319,7 +319,7 @@ inline void draw(){
       camerabar::badge==camerabar::VideoHint?"Có thông báo video ONVIF từ địa chỉ này.":
       "IP nghi là của camera. Chưa xác minh thiết bị.";
   two=s.candidate>>16==0xa9fe?"Địa chỉ liên kết cục bộ có thể tự đổi.":"Đối chiếu địa chỉ với hồ sơ của camera.";
-  three="Pi chưa kết nối hoặc đổi địa chỉ mạng.";
+  three="Chạm địa chỉ IP để điền vào Camera.";
   break;
  case NoCable:
   title="Không có tín hiệu LAN";
@@ -362,7 +362,7 @@ inline void draw(){
  txt(240,97,s.stage==Found||active()?9:6,title,tone,0,432);
  txt(240,141,5,one,white,0,430);txt(240,173,4,two,muted,0,430);txt(240,205,4,three,muted,0,430);
  if(active())card(26,226,1+(60-s.seconds)*427/60,4,2,cyan);
- pill(10,254,195,57,s.stage==Found?"Dùng IP":"Quay lại",white,panel,5);
+ pill(10,254,195,57,"Quay lại",white,panel,5);
  pill(215,254,255,57,s.stage==Confirm?"Chỉ nối camera · Bắt đầu":active()?"Dừng":"Kiểm tra lại",
       bg,active()?gold:cyan,5);
 }

@@ -139,7 +139,7 @@ void ordinaryRequests(){
  assert(s.stage==Shared&&!s.candidate);
  m.set(CAMERA);cameraHomeTap(350,27);session.begin(c,time0);
  a.observe(session);a.observe(session);session.tick(c,time0+Window);
- camip::tap(80,280);assert(m.page==CAMERA&&!strcmp(device::preset,"192.168.91.39"));
+ camip::tap(240,97);assert(m.page==CAMERA&&!strcmp(device::preset,"192.168.91.39"));
  camerabar::lost(time0+Window+10);assert(!*device::preset);m.set(HOME);
  puts("PASS repeated sender, replacement, conflict, IP selection and unplug");
 }
