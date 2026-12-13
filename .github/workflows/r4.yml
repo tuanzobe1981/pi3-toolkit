@@ -1,5 +1,9 @@
 name: Pi3 R4 offline
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    paths-ignore: ['REPORT.md', 'TEST-RESULT.json', 'CHANGES.md', 'ERROR.log', 'PROJECT_CONTEXT.md']
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -25,8 +29,8 @@ jobs:
           mkdir -p artifacts
           exec > >(tee artifacts/setup.log) 2>&1
           sudo apt-get update -qq
-          sudo apt-get install -y g++-arm-linux-gnueabihf qemu-user ffmpeg
-          python -m pip install pillow playwright pytest qrcode
+          sudo apt-get install -y g++-arm-linux-gnueabihf qemu-user ffmpeg rclone
+          python -m pip install pillow playwright pytest qrcode numpy cryptography
           if [ ! -x /usr/bin/google-chrome ]; then python -m playwright install --with-deps chromium; fi
           echo "Linux tools installed"
       - name: Offline verification
@@ -35,5 +39,23 @@ jobs:
         if: always()
         with:
           name: r4-evidence
+          path: artifacts/
+          retention-days: 14
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [navigation, controls, devices]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash ci/native.sh ${{ matrix.suite }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-${{ matrix.suite }}
           path: artifacts/
           retention-days: 14

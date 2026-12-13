@@ -31,6 +31,9 @@ run wifi python -m unittest discover -s p91/pi3ui/wifi -v
 for suite in ai media apps; do
   run "$suite-python" python -m unittest discover -s "p91/pi3ui/$suite" -v
 done
+for suite in test_speaker test-inventory test-share-deps test-add-084-context test-update-pi06 test-update-pi07 test-update-pi08; do
+  run "$suite" python "p91/pi3ui/tools/$suite.py"
+done
 run drivers python p91/pi3ui/tools/test_print_drivers.py
 run canon python p91/pi3ui/tools/test-canon-vn.py
 run embedded python p91/pi3ui/apps/pack.py --check
@@ -46,4 +49,5 @@ run apps bash p91/pi3ui/tools/test-apps.sh
 run arm bash ci/arm.sh
 run android bash ci/android.sh
 run removal python ci/removal.py
+python ci/results.py
 exit "$failed"
