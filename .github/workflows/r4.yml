@@ -23,11 +23,12 @@ jobs:
       - name: Linux host dependencies
         run: |
           mkdir -p artifacts
+          exec > >(tee artifacts/setup.log) 2>&1
           sudo apt-get update -qq
           sudo apt-get install -y g++-arm-linux-gnueabihf qemu-user ffmpeg
           python -m pip install pillow playwright pytest qrcode
           if [ ! -x /usr/bin/google-chrome ]; then python -m playwright install --with-deps chromium; fi
-          sdkmanager "platforms;android-36" "build-tools;35.0.0"
+          echo "Linux tools installed"
       - name: Offline verification
         run: bash ci/check.sh
       - uses: actions/upload-artifact@v4

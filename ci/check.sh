@@ -28,6 +28,15 @@ run field python -m unittest discover -s p91/pi3ui/field -v
 run network python -m unittest discover -s p91/pi3ui/network -v
 run ssh python p91/pi3ui/tools/test_find_pi.py
 run wifi python -m unittest discover -s p91/pi3ui/wifi -v
+for suite in ai media apps; do
+  run "$suite-python" python -m unittest discover -s "p91/pi3ui/$suite" -v
+done
+run drivers python p91/pi3ui/tools/test_print_drivers.py
+run canon python p91/pi3ui/tools/test-canon-vn.py
+run embedded python p91/pi3ui/apps/pack.py --check
+for suite in usb-info usb-plug usb-keys; do
+  run "$suite" bash "p91/pi3ui/tools/test-$suite.sh"
+done
 run java bash p91/android/tests/test-java.sh
 run peer python p91/android/tests/test-peer.py
 run phone python p91/android/tests/test-view.py "$out/phone"

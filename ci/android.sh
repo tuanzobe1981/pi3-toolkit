@@ -2,6 +2,9 @@
 set -euo pipefail
 bt="$ANDROID_HOME/build-tools/35.0.0"
 jarfile="$ANDROID_HOME/platforms/android-36/android.jar"
+if [[ ! -f "$jarfile" || ! -x "$bt/d8" ]]; then
+  "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+fi
 src=p91/android/app/src/main
 t=$(mktemp -d)
 trap 'rm -rf "$t"' EXIT
