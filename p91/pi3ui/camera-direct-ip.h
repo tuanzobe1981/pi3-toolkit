@@ -109,7 +109,7 @@ struct Session {
  Cable line{};
  int fd=-1,seconds=60;
  Ms start=0,inspectAt=0,next=0;
- uint32_t candidate=0,videoIP=0;
+ uint32_t candidate=0,videoIP=0,requestSender=0;
  uint8_t candidateMac[6]{};
  bool probe=false;
  void finish(Status result){
@@ -141,7 +141,7 @@ struct Session {
   finish(Confirm);*this=Session{};stage=Armed;start=now;
  }
  // Source hardware address must agree at the link and ARP layers. Accept
- // only a broadcast announcement claiming a single private sender address.
+ // announcements or repeated broadcast requests from one private sender.
  void notice(const sockaddr_ll&from,const uint8_t*data,size_t len){
   if(stage!=Listening||!data||len<28||from.sll_family!=AF_PACKET||
      from.sll_ifindex!=line.index||from.sll_protocol!=htons(Arp)||
@@ -153,7 +153,13 @@ struct Session {
      memcmp(from.sll_addr,data+8,6))return;
   uint32_t ip=0;memcpy(&ip,data+14,sizeof ip);ip=ntohl(ip);
   if(!ip){probe=true;return;}
-  if(memcmp(data+14,data+24,4))return;
+  // Cameras with static addresses often ask for a gateway repeatedly.
+  // Only use the sender field. The target is never a camera candidate.
+  if(memcmp(data+14,data+24,4)){
+   if(data[7]!=1||!privateIP(ip)||line.self(ip))return;
+   if(!requestSender&&!candidate){requestSender=ip;return;}
+  }
+  if(requestSender&&requestSender!=ip){finish(Changed);return;}
   if(!privateIP(ip)||line.self(ip)||(candidate&&candidate!=ip)){finish(Changed);return;}
   candidate=ip;memcpy(candidateMac,from.sll_addr,sizeof candidateMac);
  }
@@ -265,6 +271,16 @@ inline bool poll(Ms now){
  return changed;
 }
 inline void tap(int x,int y){
+ if(session.stage==Found&&session.candidate&&x>=10&&x<205&&y>=254&&y<311){
+#if !defined(PI3UI_FAKE_SPI) && !defined(PI3_FIELD_TEST)
+  auto live=inspect();
+  if(!live.online||live.shared||!live.checked||live.self(session.candidate)){
+   session.finish(Changed);return;
+  }
+#endif
+  char addr[16];ipscan::textIP(session.candidate,addr);
+  m.set(CAMERA);strcpy(device::preset,addr);return;
+ }
  bool backKey=(x>=0&&x<123&&y>=0&&y<54);
  if(backKey||(x>=10&&x<205&&y>=254&&y<311)){
   // fileChange commits a completed observation before it clears the session.
@@ -346,7 +362,7 @@ inline void draw(){
  txt(240,97,s.stage==Found||active()?9:6,title,tone,0,432);
  txt(240,141,5,one,white,0,430);txt(240,173,4,two,muted,0,430);txt(240,205,4,three,muted,0,430);
  if(active())card(26,226,1+(60-s.seconds)*427/60,4,2,cyan);
- pill(10,254,195,57,"Quay lại",white,panel,5);
+ pill(10,254,195,57,s.stage==Found?"Dùng IP":"Quay lại",white,panel,5);
  pill(215,254,255,57,s.stage==Confirm?"Chỉ nối camera · Bắt đầu":active()?"Dừng":"Kiểm tra lại",
       bg,active()?gold:cyan,5);
 }

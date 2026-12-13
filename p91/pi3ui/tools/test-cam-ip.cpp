@@ -123,6 +123,26 @@ void failures(){
  c=wire();s.begin(c,time0);s.tick(c,time0-1);assert(s.stage==Changed);
  puts("PASS camera silent device, DHCP probe, ambiguous cable, changing IP, link replacement, unplug, route added at deadline");
 }
+void ordinaryRequests(){
+ Session s;auto c=wire();
+ for(uint32_t ip:{sampleIP,0x0a010207u}){
+  Announcement req(ip);req.payload[27]=1;
+  s.begin(c,time0);req.observe(s);assert(!s.candidate);
+  req.observe(s);s.tick(c,time0+Window);
+  assert(s.stage==Found&&s.candidate==ip);
+  s.begin(c,time0);req.observe(s);s.tick(c,time0+Window);
+  assert(s.stage==Silent&&!s.candidate);
+ }
+ Announcement a(sampleIP),b(sampleIP+1);a.payload[27]=b.payload[27]=1;
+ s.begin(c,time0);a.observe(s);b.observe(s);assert(s.stage==Changed&&!s.candidate);
+ s.begin(c,time0);a.observe(s);b.origin.sll_addr[5]=b.payload[13]=9;b.observe(s);
+ assert(s.stage==Shared&&!s.candidate);
+ m.set(CAMERA);cameraHomeTap(350,27);session.begin(c,time0);
+ a.observe(session);a.observe(session);session.tick(c,time0+Window);
+ camip::tap(80,280);assert(m.page==CAMERA&&!strcmp(device::preset,"192.168.91.39"));
+ camerabar::lost(time0+Window+10);assert(!*device::preset);m.set(HOME);
+ puts("PASS repeated sender, replacement, conflict, IP selection and unplug");
+}
 void badgeSession(){
  m.set(HOME);plug::attached=true;plug::begin(plug::Route::Wire,time0);
  camerabar::attach(time0);session.begin(wire(),time0);
@@ -184,5 +204,5 @@ void controls(){
 int main(){
  badgeSession();
  char app[]="sim",dev[]="--spi-ili9488";char*args[]={app,dev};
- assert(hw_open(2,args)==0);guards();announcements();armBeforePlug();failures();controls();hw_close();
+ assert(hw_open(2,args)==0);guards();announcements();armBeforePlug();failures();controls();ordinaryRequests();hw_close();
 }
