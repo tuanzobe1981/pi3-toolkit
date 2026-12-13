@@ -1,0 +1,32 @@
+# Offline template. Replace gateway.invalid only after private route verification.
+Host pi3-via-cloud pi3-cloud-gateway
+    BatchMode yes
+    StrictHostKeyChecking yes
+    UserKnownHostsFile ~/.ssh/pi3_cloud_known_hosts
+    GlobalKnownHostsFile /dev/null
+    UpdateHostKeys no
+    IdentitiesOnly yes
+    IdentityAgent none
+    ForwardAgent no
+    ForwardX11 no
+    RequestTTY no
+    PasswordAuthentication no
+    KbdInteractiveAuthentication no
+    ControlMaster no
+    ControlPath none
+    ConnectTimeout 10
+    ConnectionAttempts 1
+Host pi3-cloud-gateway
+    HostName gateway.invalid
+    Port 22
+    User pi3-cloud-relay
+    HostKeyAlias pi3-cloud-gateway
+    IdentityFile ~/.ssh/pi3_cloud_gateway
+    ProxyCommand nc -X connect -x proxy:8088 %h %p
+Host pi3-via-cloud
+    HostName 127.0.0.1
+    Port 24025
+    User pi3-status
+    HostKeyAlias pi3-cloud-target
+    IdentityFile ~/.ssh/pi3_cloud_target
+    ProxyJump pi3-cloud-gateway

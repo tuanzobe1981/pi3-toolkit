@@ -1,0 +1,4 @@
+2026-12-13 Cloud restricted package_managers. HTTPS proxy CONNECT 403, curl exit 56, HTTP 000. No origin response.
+Cloud ssh -G exit 255: bad owner or permissions on 20-systemd-ssh-proxy.conf. No configured pi3-via-cloud observed.
+No verified gateway or SSH credential mount. Cloud SSH not attempted.
+Windows offline script guard: missing nc, stopped before network.

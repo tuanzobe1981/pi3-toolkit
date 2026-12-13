@@ -1,0 +1,50 @@
+{
+  "WINDOWS_SSH": "DA_XAC_MINH",
+  "GATEWAY_READY": false,
+  "CLOUD_NETWORK_READY": false,
+  "CLOUD_CREDENTIALS_READY": false,
+  "CLOUD_SSH_VERIFIED": false,
+  "CLOUD_SSH": "CHUA_XAC_MINH",
+  "WINDOWS_INDEPENDENT": "CHUA_XAC_MINH_END_TO_END",
+  "date": "2026-12-13",
+  "windows": {
+    "utc": [
+      "10:23:06",
+      "10:23:08",
+      "10:23:17",
+      "10:23:18"
+    ],
+    "exit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ed25519_pins_matched": 2,
+    "loopback_only": true,
+    "pi_tunnel_pid_unchanged": true,
+    "restarts": 0,
+    "ssh": "active",
+    "pi3ui": "active",
+    "tunnel": "active",
+    "ram_available_mib": 703,
+    "disk_available_gib_approx": 48,
+    "web_login_http": 200
+  },
+  "cloud": {
+    "environment": "pi3-toolkit",
+    "policy": "restricted",
+    "preset": "package_managers",
+    "ssh_version": "10.0p2",
+    "ssh_config_exit": 255,
+    "proxy_connect": 403,
+    "origin_http": "000",
+    "curl_exit": 56,
+    "ssh_attempted": false
+  },
+  "offline": {
+    "config_parsed": true,
+    "script_syntax": true,
+    "missing_nc_blocked": true
+  }
+}
